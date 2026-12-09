@@ -27,6 +27,22 @@ If a pair falls behind, tell them to skip to the next **Try this** box. Nothing 
 
 **E.** The dot is a one-minute Clever Hans. Draw the weights before you say anything; they will see the pixel. The swap test is Fodor and Pylyshyn on a laptop: their "aRb sighted but bRa blind" creature (section 3.2, pp. 40–41, the square and the triangle) is the machine in the notebook with letters in place of shapes, and Rosenblatt's own 1958 sentence about "left of the square" says the same thing thirty years earlier. Read the square-and-triangle sentence aloud after the swap result prints, not before. Their closing verdict, "punctate minds can't happen" (p. 49), is the line to leave on the screen. The connectionist reply is Session 5's transformer. Leave both questions open.
 
+## Part A's question for the room: an answer to have ready
+
+"If the neuron is not an on/off switch, what, in this notebook, was actually shown?" Let the room try first. The answer the notebook points to: it showed a fact about a formalism, not a fact about brains.
+
+Three things were shown, and none depends on the neuron being real:
+
+- **Sufficiency.** A threshold, a veto and a one-tick delay are enough to compute logic, to remember (the circle in section 4) and, given a tape, to compute whatever a Turing machine can. That is a result about what such nets *can* do.
+- **Structure decides the output.** The heat illusion holds for anything wired that way, whatever it is made of. "What you feel is what the net computes" is a claim about organisation, not about biology.
+- **An existence proof for an idea.** Perceiving, misperceiving and remembering can be described as computation over a network. The idea survives even if every biological detail is wrong.
+
+What was not shown is that the brain works this way. McCulloch and Pitts say so: "neither of us conceives the formal equivalence to be a factual explanation." So Dreyfus's attack on the on/off neuron as biology lands on a claim they had already declined to make.
+
+The sharper version, if the room gets there quickly: "a net like this *could* compute it" tells you what is possible, not what is actual. Whether that is enough to support claims about minds is what Dreyfus disputes.
+
+The pointer to Part D fits. There the on/off neuron is dropped because a hard step gives learning no slope to follow, an engineering reason. The unit was always a design choice, kept or changed for what it lets the net do.
+
 ## Where students get stuck
 
 - **Colab shows an old version of a notebook after a push.** Open each changed notebook once with `?flush_cache=true` appended to its link before the session; after that the plain link is fresh.
