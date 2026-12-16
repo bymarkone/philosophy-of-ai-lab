@@ -18,6 +18,33 @@ def alice() -> str:
     return (TEXTS / "alice.txt").read_text(encoding="utf-8").split("\n", 1)[1].strip()
 
 
+@lru_cache(maxsize=None)
+def verwandlung() -> str:
+    """Kafka's Die Verwandlung, the whole story, in German."""
+    return (TEXTS / "verwandlung.txt").read_text(encoding="utf-8").split("\n", 1)[1].strip()
+
+
+BOOKS = {
+    "English: Alice in Wonderland": alice,
+    "German: Die Verwandlung": verwandlung,
+}
+TOO_SHORT = 2000        # a pasted text with fewer letters than this teaches the machine almost nothing
+
+
+def choose(book: str, my_text: str = "") -> tuple[str, str]:
+    """The text the machine will read, and a line that says which one it is.
+    A pasted text wins over the book, unless it is too short to learn from."""
+    if book not in BOOKS:
+        raise ValueError(f"pick one of: {', '.join(BOOKS)}")
+    pasted = my_text.strip()
+    if len(pasted) >= TOO_SHORT:
+        return pasted, f"your own text ({len(pasted):,} characters)"
+    note = ""
+    if pasted:
+        note = f" Your text has {len(pasted):,} characters; the machine needs at least {TOO_SHORT:,}, so it reads the book."
+    return BOOKS[book](), book + "." + note
+
+
 def letters(text: str) -> Counter[str]:
     """How often each letter a to z occurs, capitals counted as small letters."""
     return Counter(c for c in text.lower() if c in ALPHABET)

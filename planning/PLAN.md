@@ -34,7 +34,7 @@ Source programme: `planning/archive/programme.md`.
 | E2.6 | Index, instructor notes, verification | M2 | DONE |
 | E3.0 | Library and delivery, with sliders | M3 | IN PROGRESS |
 | E3.1 | Part A — What is out there? (the distribution) | M3 | IN REVIEW |
-| E3.2 | Part B — What comes next? (Shannon) | M3 | PENDING |
+| E3.2 | Part B — What comes next? (Shannon) | M3 | IN REVIEW |
 | E3.3 | Part C — Who decides what matters? (Breiman) | M3 | PENDING |
 | E3.4 | Part D — Can we trust what it learned? (Vapnik) | M3 | PENDING |
 | E3.5 | Part E — What can data never tell it? (Pearl) | M3 | PENDING |

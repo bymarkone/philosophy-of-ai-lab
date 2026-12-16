@@ -28,7 +28,8 @@
 - The students are not very technical and want more to play with. So: sliders (Colab `#@param` forms that re-run the cell; this replaces Lab 2's "no sliders" rule for this lab), one game per part, plain language, and it should be fun.
 - Part A starts with a world you can see and shows that distributions are everywhere (letters, words, pixels) before anything is hidden.
 - Language and images are used wherever they serve best. Breiman uses images to show a network finding its own representations.
-- English text: *Alice's Adventures in Wonderland* (public domain, Project Gutenberg), bundled in the package. The German text is still open.
+- English text: *Alice's Adventures in Wonderland* (public domain, Project Gutenberg), bundled in the package. German text: Kafka, *Die Verwandlung* (public domain, Project Gutenberg), proposed by Claude and not yet confirmed by the instructor.
+- Pictures should show people as people and be very intuitive: Part A draws figures on a city map, not dots on an axis.
 - Digits: the 8 by 8 set that ships with scikit-learn. scikit-learn is now a dependency.
 
 ## Assumptions

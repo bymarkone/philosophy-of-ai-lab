@@ -29,14 +29,15 @@ Why: the one idea the four papers share. The world produces examples, some often
 - [x] T3.1.9 Each hump of the model drawn by itself, with a marker at its middle; prose on why extra humps crowd into the same two neighbourhoods.
 
 ## E3.2 — Part B: What comes next? (Shannon)
-Why: a text is a distribution too, and predicting the next letter is what a language model does.
-Outline agreed on 16.12.2026:
-- Letters by frequency; then the machine looks back 0 to 5 letters, then whole words. Shannon's own 1948 samples next to ours.
-- Source dial: English book, German book, or pasted text (too short: say so and use the book). Long look-back on a short text copies the source.
-- Game: you against the machine, guessing the next letter, scoreboard over 20 letters.
-- Surprise told as yes/no questions per letter; a sentence without vowels.
-- Bridge to Lab 4. Closing quote: Shannon on meaning being irrelevant to the engineering problem.
-- Open: the German text (proposed: Kafka, *Die Verwandlung*).
+Why: a text is a distribution too, and predicting the next letter is what a language model does. Built, waiting for the instructor's check.
+- [x] T3.2.1 Shannon's by-hand method written in the notebook in full; the machine with look-back 0 to 10, Shannon's own 1948 samples beside it.
+- [x] T3.2.2 What the machine expects next as bars for any typed letters; a film of it writing one letter at a time.
+- [x] T3.2.3 Word by word, with the share copied from the book: at four words back it recites.
+- [x] T3.2.4 Another text: Kafka's *Die Verwandlung* bundled as the German book, or a pasted text (under 2,000 characters: say so, use the book).
+- [x] T3.2.5 Game: guess the next letter against the machine, 20 letters, on sentences that are not in the book.
+- [x] T3.2.6 Surprise as yes/no questions per letter, on read and on unseen text; letters taken out of a sentence (Shannon's own test); the 50% quote.
+- [x] T3.2.7 Ending: meaning set aside (the paper's introduction), the bridge to Lab 4, the question for the room.
+- [x] T3.2.8 Tests: the machine, the surprise curve, copying, the game, the text chooser.
 
 ## E3.3 — Part C: Who decides what matters? (Breiman)
 Why: the two cultures, shown as hand-made measurements of a digit against a network that finds its own.
