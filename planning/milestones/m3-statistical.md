@@ -3,7 +3,7 @@
 > Status: IN PROGRESS
 > Index: [../PLAN.md](../PLAN.md)
 
-Session 4, Statistical AI. Papers: Shannon 1948, Breiman 2001, Vapnik 1999, Pearl 2019. Readings: Dreyfus chapter 4, Cristianini chapters 7 and 8. Lab slot 15:30 to 17:00.
+Session 4, Statistical AI. Papers: Shannon 1948, Breiman 2001, Vapnik 1999, Pearl 2019, and Landgrebe and Smith 2026 as the objection. Readings: Dreyfus chapter 4, Cristianini chapters 7 and 8. Lab slot 15:30 to 17:00.
 
 The lab is about learning from data: the statistical frame, with Lab 2's network as the running character. The papers speak at the end of each part, as the quote and the question. Each part answers one plain question and has one game.
 
@@ -102,3 +102,12 @@ Status: IN PROGRESS.
 - [x] T3.6.3 Link parts D and E from the index and the README once built (set their file in `tools/lab3/index.py`)
 - [x] T3.6.4 INSTRUCTOR.md
 - [ ] T3.6.5 All notebooks execute, pytest green, sliders checked on Colab
+
+## E3.7 — Part F: What if the world does not hold still? (Landgrebe and Smith)
+Status: IN REVIEW. The objection to Parts A to E, as Dreyfus is to Labs 1 and 2. Value: students see the limits argued from inside the statistical frame, with the machines they already know. Language-model benchmarks are left for the lab on language.
+- [x] T3.7.1 `seminarlab/lab3/limits.py`: the gamble worked out exactly (`after`, `players`), the wood with its rule moved (`later_mushrooms`, `scores_later`), the leaked test (`scores_on_test`, `winner`); tests in `tests/test_lab3_limits.py`
+- [x] T3.7.2 `seminarlab/lab3/limitplots.py`: `draw_gamble`, `draw_wood_later`, `draw_drift`, `draw_leak`
+- [x] T3.7.3 Notebook `06-what-if-the-world-changes.ipynb` (`tools/lab3/part_f.py`): the objection, the gamble, the wood changes (slider), the test leaks (slider), what it shows and does not, other voices, for the room. Quotes checked against the PDF text (arXiv:2610.11424)
+- [x] T3.7.4 Other voices, a line each, no language-model sources: Cantwell Smith 2019, Fjelland 2020, Marcus 2018, Mitchell 2021, Chollet 2019, van Rooij et al. 2024
+- [x] T3.7.5 Linked from the index notebook and the README; instructor note says F is not in the timing
+- [ ] T3.7.6 Check the two sliders on Colab itself

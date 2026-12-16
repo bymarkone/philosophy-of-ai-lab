@@ -19,6 +19,9 @@ PARTS = (
     ("E", "What can data never tell it?", "05-what-data-cannot-tell.ipynb",
      "Pearl, 2019. Two hospitals keep exactly the same records of a drug that harms in one and helps in the other. "
      "You decide what to do from the records, then toss a coin to find out, and draw the causal diagram that tells the two apart."),
+    ("F", "What if the world does not hold still?", "06-what-if-the-world-changes.ipynb",
+     "Landgrebe and Smith, 2026. The objection to everything before it. A gamble in which the average player gets rich and almost every player goes broke, "
+     "Part D's mushroom machines after the wood has changed, and a test that ends up rewarding the machine that learned by heart."),
 )
 
 
@@ -59,13 +62,14 @@ Click any available part to open it in Colab. It helps to work through them in o
 
 ![A short history of AI]({raw("labs/lab1/img/timeline.png")})
 
-The green lane. All five parts circle around one problem: a system has a sample of data and tries to learn something about the world that produced it.
+The green lane. Parts A to E circle around one problem: a system has a sample of data and tries to learn something about the world that produced it.
 
 - **Part A** introduces the idea of a **distribution**, capturing which outcomes are common and which are rare.
 - **Part B** tests how far simple frequency counting can go. Shannon's model generates surprisingly plausible English from counts alone, right up until it starts memorising the book.
 - **Part C** shows where plain counting runs out of steam. Even for tiny digit images, there are far too many possible pixel combinations to count directly, so someone has to decide which features matter. Breiman's two cultures capture the choice between having a human pick those features or letting the model learn them itself.
 - **Part D** (Vapnik) asks when a model's performance on training data actually carries over to unseen cases.
 - **Part E** (Pearl) looks at questions that no amount of observational data can settle on its own.
+- **Part F** (Landgrebe and Smith) is the objection: all of this assumes a world that holds still, and the world that matters may not.
 
 ## Papers
 
@@ -73,6 +77,7 @@ The green lane. All five parts circle around one problem: a system has a sample 
 - Breiman, L. (2001). Statistical Modeling: The Two Cultures. *Statistical Science* 16(3), 199–215.
 - Vapnik, V. N. (1999). An Overview of Statistical Learning Theory. *IEEE Transactions on Neural Networks* 10(5), 988–999.
 - Pearl, J. (2019). The Seven Tools of Causal Inference. *Communications of the ACM* 62(3), 54–60.
+- Landgrebe, J. and Smith, B. (2026). Why machines will still not rule the world. arXiv:2610.11424.
 
 All quotes in the notebooks are taken verbatim from these papers.
 

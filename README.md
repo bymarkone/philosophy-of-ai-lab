@@ -36,6 +36,7 @@ Each lab is a few short notebooks. Open them in Google Colab, press run, read, c
 | C | Who decides what matters? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/03-who-decides-what-matters.ipynb) |
 | D | Can we trust what it learned? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/04-can-we-trust-it.ipynb) |
 | E | What can data never tell it? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/05-what-data-cannot-tell.ipynb) |
+| F | What if the world does not hold still? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/06-what-if-the-world-changes.ipynb) |
 
 Labs 4 and 5 follow, one per session.
 
