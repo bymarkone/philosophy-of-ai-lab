@@ -90,6 +90,10 @@ def draw_dial(lean: int = 60) -> plt.Figure:
     ax.axhline(0, color=GREY, lw=0.8)
     ax.axhline(does, color=DONE, lw=2)
     ax.plot(leans, seen, color=SEEN, lw=2)
+    inner = leans[1:-1]                                   # at the two ends there is no like-with-like to compare
+    ax.plot(inner, [100 * causes.with_habit(causes.SOUTH, int(k)).adjusted().difference for k in inner],
+            color=WELL, lw=2.4, ls=(0, (4, 4)))
+    ax.text(97, does - 8, "the records, adjusted with the diagram", color=WELL, fontsize=9, ha="right")
     ax.scatter([lean], [100 * here.records().difference], s=110, color=SEEN, edgecolor="white", lw=1.5, zorder=4)
     ax.text(-97, does + 3, f"what the drug does: {does:+.0f} points", color=DONE, fontsize=9)
     ax.text(-78, 57, "what the records show", color=SEEN, fontsize=9)
@@ -305,4 +309,36 @@ def draw_first_diagram() -> plt.Figure:
     ax.axis("off")
     ax.set_title("What the records seem to say", fontsize=10, color=INK, loc="left")
     fig.tight_layout()
+    return fig
+
+
+# --- the two futures of every patient -----------------------------------------------------------
+
+FATES = (("either_way", "recovers either way"), ("saved", "saved by the drug"),
+         ("harmed", "harmed by the drug"), ("neither", "does not recover either way"))
+RECOVERS = {"either_way": (True, True), "saved": (True, False), "harmed": (False, True), "neither": (False, False)}
+
+
+def draw_fates(harmed_in_100: int = 10) -> plt.Figure:
+    """A hundred patients, each drawn twice: on the left as she fares with
+    the drug, on the right as the same patient fares without it. She stands
+    in the same place in both. The four kinds of patient stand in blocks."""
+    world = causes.fates(harmed_in_100 / 100)
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 5.4), sharey=True)
+    for side, (ax, title) in enumerate(zip(axes, ("If she gets the drug", "If the same patient gets no drug"))):
+        top = 0.0
+        for kind, label in FATES:
+            people = round(FIGURES * getattr(world, kind))
+            if people:
+                _block(ax, 0.0, top, people, people if RECOVERS[kind][side] else 0)
+                if side == 0:
+                    ax.text(-0.9, top - (_rows(people) - 1) / 2, f"{label}: {people}", ha="right", va="center",
+                            fontsize=9, color=INK, clip_on=False)
+                top -= _rows(people) + 0.7
+        table = world.experiment()
+        ax.set_xlim(-0.8, ABREAST - 0.2)
+        ax.set_ylim(-15.5, 1.0)
+        ax.axis("off")
+        ax.set_title(f"{title}\n{(table.with_drug, table.without)[side]:.0%} recover", fontsize=10, color=INK, loc="left")
+    fig.subplots_adjust(left=0.27, right=0.98, top=0.9, bottom=0.02, wspace=0.12)
     return fig

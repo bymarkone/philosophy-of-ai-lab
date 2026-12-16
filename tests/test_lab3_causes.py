@@ -64,3 +64,28 @@ def test_the_two_hospitals_differ_by_one_arrow_and_the_coin_cuts_it():
     for hospital in (NORTH, SOUTH):
         assert set(causes.arrows(hospital, by_coin=True)) == {(ILLNESS, RECOVERY), (COIN, DRUG), (DRUG, RECOVERY)}
     assert (DRUG, RECOVERY) not in causes.arrows(causes.mystery(2))     # a drug that does nothing has no arrow
+
+
+def test_adjusting_with_the_diagram_gives_what_the_coin_gives():
+    for lean in (-80, -20, 0, 60, 90):
+        hospital = causes.with_habit(SOUTH, lean)
+        assert hospital.adjusted().difference == pytest.approx(hospital.experiment().difference)
+    assert SOUTH.adjusted().with_drug == pytest.approx(0.65) and SOUTH.adjusted().without == pytest.approx(0.55)
+    rows = SOUTH.with_illness()
+    assert [(row.illness, row.share) for row in rows] == [("mild", pytest.approx(0.5)), ("severe", pytest.approx(0.5))]
+    with pytest.raises(ValueError):
+        causes.with_habit(SOUTH, 100).adjusted()          # no mild patient got the drug: nothing to compare
+
+
+def test_many_worlds_of_single_patients_show_the_same_experiment():
+    for harmed in (0.0, 0.1, 0.2, 0.35):
+        world = causes.fates(harmed)
+        assert world.experiment().with_drug == pytest.approx(0.65)
+        assert world.experiment().without == pytest.approx(0.55)
+        assert world.either_way + world.saved + world.harmed + world.neither == pytest.approx(1.0)
+    assert causes.fates(0.0).she_would_have_recovered() == pytest.approx(0.0)
+    assert causes.fates(0.35).she_would_have_recovered() == pytest.approx(1.0)
+    assert causes.fates(0.0).it_was_the_drug() == pytest.approx(0.10 / 0.65)
+    assert causes.most_harmed(SOUTH.experiment()) == pytest.approx(0.35)
+    with pytest.raises(ValueError):
+        causes.fates(0.4)

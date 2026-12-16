@@ -81,7 +81,7 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 - [x] T3.5.2 Two worlds with the same data: the North (drug harms) and the South (drug helps, given mostly to the severe) keep identical records
 - [x] T3.5.3 Doing: a coin gives the drug and the two hospitals come apart
 - [x] T3.5.4 The drug story with one dial for the doctors' habit: the records move, the drug does not
-- [x] T3.5.5 Game: five hospitals, guess from the records, then the experiment; the records are right once
+- [x] T3.5.5 Game of five hospitals built and then taken out of the notebook to keep it short (its code stays in `causes.py`, unused)
 - [x] T3.5.6 Pearl's ladder as a table, with the counterfactual as the third level
 - [x] T3.5.7 Pictures: patients as figures in two groups, split by severity; the dial; the game's bars (`causeplots.py`)
 - [x] T3.5.8 Pearl quotes checked against the page image (CACM version, section "The Three-Level Causal Hierarchy" and its footnote b)
@@ -89,6 +89,8 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 - [x] T3.5.10 Linked from the index notebook and the README
 - [x] T3.5.12 Causal diagrams of the two hospitals: the South has one arrow more, from the illness to the drug; with a coin that arrow is cut (`causes.arrows`, `causeplots.draw_diagrams`)
 - [x] T3.5.13 The diagram comes first with two boxes (what the records suggest) and is updated when the illness is brought in
+- [x] T3.5.14 Doing without the coin: the do notation and the adjustment by hand in one cell (65% and 55% from the South's records with the illness written in); a third line on the dial (`Hospital.adjusted`)
+- [x] T3.5.15 Section 3, Imagining: four kinds of patient with two futures each, a slider for how many the drug harms; the experiment stays the same while the answer for one patient runs from 0% to 100% (`causes.fates`, `draw_fates`)
 - [ ] T3.5.11 Check the menus and sliders on Colab itself
 - Not built: the plan's "break the machine (find the dot)" on pictures. A dot planted on the 9s did not fool the network on 4 against 9 (it flipped 2 to 5% of 4s), and Lab 2 Part E already has the dot; section 4 refers back to it.
 

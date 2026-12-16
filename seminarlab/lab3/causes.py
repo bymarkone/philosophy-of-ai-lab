@@ -31,6 +31,15 @@ class Table:
 
 
 @dataclass(frozen=True)
+class Row:
+    """One line of the records once the illness is written in."""
+    illness: str                 # "mild" or "severe"
+    share: float                 # the share of all patients who are of this kind
+    with_drug: float             # the share of them who recovered with the drug
+    without: float               # and without it
+
+
+@dataclass(frozen=True)
 class Hospital:
     name: str
     severe: float                                    # the share of patients who arrive severely ill
@@ -71,6 +80,28 @@ class Hospital:
     def experiment(self) -> Table:
         """Doing: a coin decides who gets the drug, whatever the doctor thinks."""
         return self._table(by_coin=True)
+
+    def with_illness(self) -> tuple[Row, ...]:
+        """The records again, with the illness written in: for the mild and
+        for the severe cases, their share of all patients and the share who
+        recovered with the drug and without it."""
+        kinds = self.groups()
+        rows = []
+        for severe, label in ((False, "mild"), (True, "severe")):
+            if min(kinds[(severe, True)][0], kinds[(severe, False)][0]) <= 0.0:
+                raise ValueError(f"No like-with-like for the {label} cases: they all got the drug, or none of them did.")
+            rows.append(Row(label, kinds[(severe, True)][0] + kinds[(severe, False)][0],
+                            kinds[(severe, True)][1], kinds[(severe, False)][1]))
+        return tuple(rows)
+
+    def adjusted(self) -> Table:
+        """Doing, worked out from seeing: compare like with like, then put the
+        mild and the severe back together in the mix the whole hospital has.
+        It needs the diagram (the illness is what to compare within) and it
+        needs the illness written into the records."""
+        rows = self.with_illness()
+        return Table(self.records().took, sum(row.share * row.with_drug for row in rows),
+                     sum(row.share * row.without for row in rows))
 
     def truth(self) -> str:
         """What the drug does in this hospital, in words."""
@@ -148,3 +179,47 @@ def arrows(hospital: Hospital, by_coin: bool = False) -> tuple[tuple[str, str], 
     if any(abs(hospital.recovers[severe][1] - hospital.recovers[severe][0]) >= SMALL for severe in (0, 1)):
         drawn.append((DRUG, RECOVERY))
     return tuple(drawn)
+
+
+# --- imagining: what would have happened to this one patient? --------------------------------
+
+@dataclass(frozen=True)
+class Fates:
+    """The four kinds of patient there can be, as shares of everybody. Each
+    kind is a pair of futures: what happens to her with the drug, and what
+    happens without it. Nobody ever sees both futures of one patient."""
+    either_way: float            # recovers with the drug and without it
+    saved: float                 # recovers only with the drug
+    harmed: float                # recovers only without the drug
+    neither: float               # does not recover, drug or no drug
+
+    def experiment(self) -> Table:
+        """What a coin would show on these patients."""
+        return Table(0.5, self.either_way + self.saved, self.either_way + self.harmed)
+
+    def she_would_have_recovered(self) -> float:
+        """She got the drug and did not recover. The chance that she would
+        have recovered without it."""
+        return self.harmed / (self.harmed + self.neither)
+
+    def it_was_the_drug(self) -> float:
+        """He got the drug and recovered. The chance that he would not have
+        recovered without it."""
+        return self.saved / (self.saved + self.either_way)
+
+
+def most_harmed(table: Table) -> float:
+    """The largest share of patients the drug can harm and still show this experiment."""
+    return min(table.without, 1.0 - table.with_drug)
+
+
+def fates(harmed: float, table: Table | None = None) -> Fates:
+    """A world in which the drug harms this share of all patients and an
+    experiment still comes out as `table` (the South's experiment if none is
+    given). Many such worlds exist; `harmed` picks one."""
+    table = table or SOUTH.experiment()
+    if table.difference < 0:
+        raise ValueError("This is written for a drug that helps on the whole.")
+    if not 0.0 <= harmed <= most_harmed(table) + 1e-9:
+        raise ValueError(f"With this experiment the drug can harm between 0% and {most_harmed(table):.0%} of the patients.")
+    return Fates(table.without - harmed, table.difference + harmed, harmed, 1.0 - table.with_drug - harmed)

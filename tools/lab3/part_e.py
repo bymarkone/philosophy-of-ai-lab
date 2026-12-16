@@ -1,7 +1,6 @@
 from tools.nb import code, form, md, setup
 
 ADVICE = '["(decide first)", "give her the drug", "do not give it", "the records cannot say"]'
-GUESS = '["(guess first)", "the drug helps", "the drug harms", "the drug does nothing"]'
 
 
 def cells():
@@ -23,7 +22,7 @@ Each figure below is one patient in a hundred. Green means recovered.
 """),
 code("""
 from seminarlab.lab3 import causes
-from seminarlab.lab3.causeplots import draw_hospital, draw_records, draw_first_diagram, draw_diagrams, draw_dial, draw_mystery
+from seminarlab.lab3.causeplots import draw_hospital, draw_records, draw_first_diagram, draw_diagrams, draw_dial, draw_fates
 
 draw_hospital();
 """),
@@ -101,15 +100,46 @@ In the North the coin changes nothing: 50% against 70%, as in the records. The d
 
 That is the difference between **seeing** and **doing**. The records answer: *of the patients who got the drug, how many recovered?* The doctor asked: *if I give this patient the drug, will she recover?* The two sound alike. They are different questions, and only the first is in the data.
 
-How far apart can they be? Below is the South hospital with a dial for its doctors. In the middle they give the drug to half of everybody. To the right they lean towards the severe cases, to the left towards the mild ones. In the diagram, the dial is the arrow from the illness to the drug: how strong it is, and which way it pushes. The drug stays the same drug.
+### Doing without the coin
+
+Pearl writes the two questions differently. Seeing is `P(recovers | drug)`: among those who got the drug, the share who recover. Doing is `P(recovers | do(drug))`: the share who recover if we give the drug, whatever the doctors would have done.
+
+> "At the Intervention layer, we deal with sentences of the type P(y|do(x), z) that denote “The probability of event Y = y, given that we intervene and set the value of X to x and subsequently observe event Z = z."
+>
+> — Pearl, *The Seven Tools of Causal Inference*, section "The Three-Level Causal Hierarchy"
+
+The coin is one way to get a `do`. The diagram offers another, with no experiment at all. It says the trouble comes down one road, the one through the illness. So close that road by hand: compare the mild only with the mild and the severe only with the severe, and then put the two back together in the mix the whole hospital has. For that the illness has to be in the records. Suppose the South wrote it down after all.
+"""),
+code("""
+records = causes.SOUTH.with_illness()                    # the South's records, with the illness written in
+for row in records:
+    print(f"{row.illness:<7} {row.share:.0%} of all patients     recovered with the drug: {row.with_drug:.0%}     without: {row.without:.0%}")
+
+with_drug = sum(row.share * row.with_drug for row in records)       # like with like, then the hospital's own mix
+without   = sum(row.share * row.without for row in records)
+print()
+print(f"P(recovers | do(drug))    = {with_drug:.0%}")
+print(f"P(recovers | do(no drug)) = {without:.0%}")
+"""),
+md("""
+65% and 55%. That is what the coin found, and nobody tossed a coin. The records alone said 50% and 70%. The same records, read with the diagram, say what the drug does.
+
+This is the simplest case of what Pearl calls the do-calculus: rules that turn a question about doing into a sum over things seen, when the diagram allows it. It does not always allow it. And it is only as good as the diagram. Leave out a box that matters, or forget to record it, and the sum comes out wrong with nothing to warn you. The coin needs no diagram.
+
+How far apart can seeing and doing be? Below is the South hospital with a dial for its doctors. In the middle they give the drug to half of everybody. To the right they lean towards the severe cases, to the left towards the mild ones. In the diagram, the dial is the arrow from the illness to the drug: how strong it is, and which way it pushes. The drug stays the same drug.
 """),
 form("""
 #@title The doctors' habit { run: "auto" }
 lean_towards_the_severe = 60  #@param {type:"slider", min:-100, max:100, step:10}
 
 draw_dial(lean_towards_the_severe);
-print("The records:      " + causes.read_out(causes.with_habit(causes.SOUTH, lean_towards_the_severe).records()))
-print("An experiment:    " + causes.read_out(causes.SOUTH.experiment()))
+doctors = causes.with_habit(causes.SOUTH, lean_towards_the_severe)
+print("The records:                      " + causes.read_out(doctors.records()))
+if abs(lean_towards_the_severe) < 100:
+    print("The records, with the diagram:    " + causes.read_out(doctors.adjusted()))
+else:
+    print("The records, with the diagram:    cannot be worked out. One kind of patient never got the drug, or always did.")
+print("An experiment:                    " + causes.read_out(causes.SOUTH.experiment()))
 """),
 md("""
 Move the dial from one end to the other.
@@ -118,34 +148,47 @@ Move the dial from one end to the other.
 - **At 20** the records show no difference at all. A drug that helps looks like a drug that does nothing.
 - **At 0** the records are right. The doctors give the drug like a coin, and seeing agrees with doing.
 - **At −60** the doctors save the drug for the mild cases, and it looks four times as good as it is.
+- **At 100 or −100** the green line has to stop. If no mild patient ever got the drug, there is no like to compare with like.
 
-The red line never moves. The drug does one thing, and the records can be made to say almost anything about it. And notice what you cannot do from the records alone: find out where the dial stands.
+The red line never moves. The drug does one thing, and the records can be made to say almost anything about it. The green dashes lie on the red line all the way: the records adjusted with the diagram, as in the cell above. And notice what you cannot do from the two-column records alone: find out where the dial stands.
 """),
 md("""
-## 3. Game: five hospitals
+## 3. Imagining
 
-Five more hospitals, each with its own drug and its own doctors. For each one you get the records first. Say what you think the drug does. Then the experiment is run.
+A patient in the South got the drug and did not recover. Her family asks: **would she have recovered without it?**
+
+This is a new kind of question. It is about one person, and about something that did not happen. Every patient has two futures, one with the drug and one without, and we only ever get to see one of them.
+
+So think of four kinds of patient: those who recover either way, those the drug saves, those the drug harms, and those who do not recover either way. The experiment told us that 65% recover with the drug and 55% without. Many different mixes of the four kinds give exactly those two numbers. The slider picks one.
+
+Each patient below is drawn twice, in the same place: on the left as she fares with the drug, on the right as she fares without.
 """),
-form(f"""
-#@title Which is it? {{ run: "auto" }}
-hospital = 1  #@param {{type:"slider", min:1, max:5, step:1}}
-my_guess = "(guess first)"  #@param {GUESS}
+form("""
+#@title How many does the drug harm? { run: "auto" }
+harmed_in_100 = 10  #@param {type:"slider", min:0, max:35, step:5}
 
-guessed = my_guess != "(guess first)"
-draw_mystery(hospital, experiment=guessed);
-print("The records:      " + causes.read_out(causes.mystery(hospital).records()))
-if guessed:
-    print("An experiment:    " + causes.read_out(causes.mystery(hospital).experiment()))
-    print(causes.verdict(hospital, my_guess))
-else:
-    print("Guess what the drug does, then pick it in the menu. Set the menu back to (guess first) before you change hospital.")
+world = causes.fates(harmed_in_100 / 100)
+draw_fates(harmed_in_100);
+print("An experiment on these patients:   " + causes.read_out(world.experiment()))
+print()
+print(f"She got the drug and did not recover. Would she have recovered without it?   In {world.she_would_have_recovered():.0%} of such cases.")
+print(f"He got the drug and recovered. Was it the drug?                              In {world.it_was_the_drug():.0%} of such cases.")
 """),
 md("""
-Play all five and keep count of how often the records were right.
+Move the slider from 0 to 35 and watch the first line of numbers. It does not change. Every one of these worlds gives the same experiment: 65% against 55%.
 
-Once. In hospital 3 the records told the truth. In the other four they did not: a drug that helps looked harmful, a drug that does nothing looked good, a drug that harms looked good, and a drug that helps looked like nothing.
+- **At 0** the drug harms nobody. The woman who did not recover would not have recovered anyway. The answer to her family is no.
+- **At 35** the drug saves 45 in a hundred and harms 35. Every patient who took it and did not recover would have recovered without it. The answer is yes.
 
-The trouble is not that records are always wrong. The trouble is that hospital 3 looks no different from the others until somebody runs the experiment. Nothing in the data says which kind of data it is.
+Between those two the answer runs from 0% to 100%, and the experiment cannot tell you where you are. This is section 1 again, one level up. There, two worlds kept the same records and differed in what the drug does. Here, many worlds show the same experiment and differ in what happened to her.
+
+It is not an idle question. Pearl:
+
+> "For example, in civil court, a defendant is considered responsible for an injury if, but for the defendant’s action, it is more likely than not the injury would not have occurred."
+>
+> — the same section
+
+"More likely than not" is the slider at 20 or above. A court would have to know where the slider stands, and no trial of the drug can tell it.
 """),
 md("""
 ## 4. Pearl's ladder
@@ -156,7 +199,7 @@ Judea Pearl sorts questions into three levels, and calls it a ladder.
 |---|---|---|---|
 | 1 | **Seeing** (association) | What is? | Of those who got the drug, how many recovered? |
 | 2 | **Doing** (intervention) | What if I do it? | If I give her the drug, will she recover? |
-| 3 | **Imagining** (counterfactuals) | What if I had done otherwise? | She got the drug and died. Would she have lived without it? |
+| 3 | **Imagining** (counterfactuals) | What if I had done otherwise? | She got the drug and did not recover. Would she have recovered without it? |
 
 Every machine in Labs 2 and 3 lives on the first level. The network of Part C sees pictures and labels. Shannon's machine sees which letter follows which. Lab 2's machine that learned the dot in the corner had seen the dot and the letter A together, and that was all it had. Pearl on the second level:
 
@@ -170,11 +213,11 @@ And on whether more data would help:
 >
 > — the same section
 
-The third level is out of reach even for the experiment. The coin told us what the drug does to patients on the whole. It cannot tell us about the one woman who took it and died, because nobody can go back and not give it to her:
+The third level was section 3. The coin told us what the drug does to patients on the whole. It cannot tell us about the one woman who took it and did not recover, because nobody can go back and not give it to her:
 
 > "No counterfactual question involving retrospection can be answered from purely interventional information, as with that acquired from controlled experiments; we cannot re-run an experiment on human subjects who were treated with a drug and see how they might behave had they not been given the drug."
 
-What gets you up the ladder, for Pearl, is not more data. It is a model of how the world works, and the diagrams of section 1 are such models: in our case the knowledge that the illness acts both on who gets the drug and on who recovers. With that diagram, and the illness written into the records, the South hospital's own records give the right answer. You saw it in section 1, when you compared like with like. The model came from you. It was not in the data.
+What gets you up the ladder, for Pearl, is not more data. It is a model of how the world works, and the diagrams of section 1 are such models: in our case the knowledge that the illness acts both on who gets the drug and on who recovers. With that diagram, and the illness written into the records, the South hospital's own records give the right answer. You worked it out in section 2, without a coin. The diagram came from you. It was not in the data.
 """),
 md("""
 ## For the room

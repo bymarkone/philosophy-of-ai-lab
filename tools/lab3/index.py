@@ -18,7 +18,7 @@ PARTS = (
      "The machine that scores perfectly on its own examples turns out the worst, and a game with three dots against four shows how to count what a machine is able to fit."),
     ("E", "What can data never tell it?", "05-what-data-cannot-tell.ipynb",
      "Pearl, 2019. Two hospitals keep exactly the same records of a drug that harms in one and helps in the other. "
-     "You decide what to do from the records, then toss a coin to find out, and play five more hospitals where seeing and doing disagree."),
+     "You decide what to do from the records, then toss a coin to find out, and draw the causal diagram that tells the two apart."),
 )
 
 
