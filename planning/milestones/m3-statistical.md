@@ -84,5 +84,5 @@ Status: IN PROGRESS.
 - [x] T3.6.1 Index notebook `00-index.ipynb`: the five parts (D and E listed without a link until they exist), how sliders work, the thread, the papers
 - [x] T3.6.2 README links for Lab 3 (index and parts A to C)
 - [ ] T3.6.3 Link parts D and E from the index and the README once built (set their file in `tools/lab3/index.py`)
-- [ ] T3.6.4 INSTRUCTOR.md
+- [x] T3.6.4 INSTRUCTOR.md
 - [ ] T3.6.5 All notebooks execute, pytest green, sliders checked on Colab
