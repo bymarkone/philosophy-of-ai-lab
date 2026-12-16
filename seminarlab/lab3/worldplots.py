@@ -1,5 +1,7 @@
-"""A small gallery of distributions taken from real data: one English book
-and a set of handwritten digits. The city itself is drawn in cityplots."""
+"""A gallery of distributions taken from real data, in three rooms: language
+(one English book), images (a photograph and handwritten digits), and
+medicine and chemistry (patients, tumours, wines). The medical, chemical and
+photo data ship with scikit-learn. The city itself is drawn in cityplots."""
 
 from __future__ import annotations
 
@@ -7,11 +9,13 @@ from collections.abc import Callable
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import hsv_to_rgb, rgb_to_hsv
 
 from seminarlab.lab2.perceptronplots import CLASS, GREY, INK
 from seminarlab.lab3 import digits, texts
 
 SHAPE = CLASS[0]
+KINDS = ("#1f618d", "#b9770e", "#1e8449")      # one colour per kind of thing, as for the city's neighbourhoods
 
 
 def _tidy(ax: plt.Axes, title: str | None) -> None:
@@ -21,7 +25,7 @@ def _tidy(ax: plt.Axes, title: str | None) -> None:
     ax.tick_params(colors=GREY, labelsize=8)
     ax.set_yticks([])
     if title:
-        ax.set_title(title, fontsize=10, color=INK, loc="left")
+        ax.set_title(title, fontsize=9.5, color=INK, loc="left")
 
 
 def _bars(ax: plt.Axes, names: list, counts: list, title: str, rotate: bool = False) -> None:
@@ -31,50 +35,115 @@ def _bars(ax: plt.Axes, names: list, counts: list, title: str, rotate: bool = Fa
     _tidy(ax, title)
 
 
+def _kinds(ax: plt.Axes, values: np.ndarray, kind: np.ndarray, names: list[str], title: str, xlabel: str) -> None:
+    """One see-through hump per kind of thing, on a shared axis."""
+    edges = np.linspace(values.min(), values.max(), 31)
+    for k, name in enumerate(names):
+        ax.hist(values[kind == k], bins=edges, color=KINDS[k % len(KINDS)], alpha=0.6, label=name)
+    ax.legend(fontsize=8, frameon=False)
+    ax.set_xlabel(xlabel, color=GREY, fontsize=9)
+    _tidy(ax, title)
+
+
+# --- Language
+
 def _letters(ax: plt.Axes) -> None:
     count = texts.letters(texts.alice())
-    _bars(ax, list(texts.ALPHABET), [count[c] for c in texts.ALPHABET],
-          "Letters in one English book: a few do most of the work")
+    _bars(ax, list(texts.ALPHABET), [count[c] for c in texts.ALPHABET], "Letters: a few do most of the work")
 
 
 def _word_lengths(ax: plt.Axes) -> None:
     count = texts.word_lengths(texts.alice())
     sizes = list(range(1, 15))
-    _bars(ax, sizes, [count[n] for n in sizes], "How many letters a word has: one hump")
-    ax.set_xlabel("letters in the word", color=GREY, fontsize=9)
+    _bars(ax, sizes, [count[n] for n in sizes], "Letters per word: one hump")
 
 
 def _word_counts(ax: plt.Axes) -> None:
-    top = texts.word_counts(texts.alice()).most_common(40)
-    _bars(ax, [w for w, _ in top], [n for _, n in top],
-          "The 40 most used words: a few giants, then a long tail", rotate=True)
+    top = texts.word_counts(texts.alice()).most_common(25)
+    _bars(ax, [w for w, _ in top], [n for _, n in top], "The 25 most used words: giants, then a long tail", rotate=True)
+
+
+# --- Images
+
+def _photo() -> np.ndarray:
+    from sklearn.datasets import load_sample_image
+
+    return load_sample_image("flower.jpg")
+
+
+def _photo_itself(ax: plt.Axes) -> None:
+    photo = _photo()
+    ax.imshow(photo)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.set_title(f"A photograph: {photo.shape[0] * photo.shape[1]:,} pixels", fontsize=9.5, color=INK, loc="left")
+
+
+def _photo_colours(ax: plt.Axes) -> None:
+    hsv = rgb_to_hsv(_photo().reshape(-1, 3) / 255.0)
+    vivid = hsv[(hsv[:, 1] > 0.25) & (hsv[:, 2] > 0.2)]              # leave out grey and near-black pixels
+    counts, edges = np.histogram(vivid[:, 0], bins=36, range=(0, 1))
+    middles = (edges[:-1] + edges[1:]) / 2
+    colours = hsv_to_rgb(np.c_[middles, np.full(36, 0.85), np.full(36, 0.9)])
+    ax.bar(middles, counts, width=1 / 36, color=colours)
+    ax.set_xticks([])
+    ax.set_xlabel("colour", color=GREY, fontsize=9)
+    _tidy(ax, "The colours of its pixels")
 
 
 def _pixels(ax: plt.Axes) -> None:
     images, _ = digits.load()
     ax.hist(images.ravel(), bins=17, color=SHAPE, alpha=0.75)
-    ax.set_xlabel("paper  ←  how dark the pixel is  →  ink", color=GREY, fontsize=9)
-    _tidy(ax, "Every pixel of 1,797 handwritten digits: mostly paper, some full ink")
+    ax.set_xlabel("paper  ←  how dark  →  ink", color=GREY, fontsize=9)
+    _tidy(ax, "Pixels of 1,797 handwritten digits")
 
 
-GALLERY: dict[str, Callable[[plt.Axes], None]] = {
-    "letters in English": _letters,
-    "how long words are": _word_lengths,
-    "how often each word is used": _word_counts,
-    "how dark a pixel is": _pixels,
+# --- Medicine and chemistry
+
+def _blood_pressure(ax: plt.Axes) -> None:
+    from sklearn.datasets import load_diabetes
+
+    data = load_diabetes(scaled=False)
+    ax.hist(data.data[:, data.feature_names.index("bp")], bins=24, color=SHAPE, alpha=0.75)
+    ax.set_xlabel("average blood pressure", color=GREY, fontsize=9)
+    _tidy(ax, "442 diabetes patients: one hump")
+
+
+def _tumours(ax: plt.Axes) -> None:
+    from sklearn.datasets import load_breast_cancer
+
+    data = load_breast_cancer()
+    kind = 1 - data.target                                            # benign first
+    _kinds(ax, data.data[:, 0], kind, ["benign", "malignant"], "569 breast tumours: two humps that overlap",
+           "size of the cell nuclei")
+
+
+def _wines(ax: plt.Axes) -> None:
+    from sklearn.datasets import load_wine
+
+    data = load_wine()
+    _kinds(ax, data.data[:, data.feature_names.index("flavanoids")], data.target,
+           ["grape 1", "grape 2", "grape 3"], "178 wines, one family of molecules: three humps",
+           "flavonoids in the wine")
+
+
+ROOMS: dict[str, tuple[Callable[[plt.Axes], None], ...]] = {
+    "language": (_letters, _word_lengths, _word_counts),
+    "images": (_photo_itself, _photo_colours, _pixels),
+    "medicine and chemistry": (_blood_pressure, _tumours, _wines),
 }
-INK_OF_A_DIGIT = "where the ink of a 7 falls"
-GALLERY_NAMES = (*GALLERY, INK_OF_A_DIGIT)
 
 
-def draw_gallery(which: str, digit: int = 7) -> plt.Figure:
-    """One of the five pictures of a distribution taken from real data."""
-    if which == INK_OF_A_DIGIT:
-        return draw_ink(digit)
-    if which not in GALLERY:
-        raise ValueError(f"pick one of: {', '.join(GALLERY_NAMES)}")
-    fig, ax = plt.subplots(figsize=(7.5, 3))
-    GALLERY[which](ax)
+def draw_gallery(room: str) -> plt.Figure:
+    """Three pictures of distributions from one room of the gallery."""
+    if room not in ROOMS:
+        raise ValueError(f"pick one of: {', '.join(ROOMS)}")
+    fig, axes = plt.subplots(1, 3, figsize=(12.5, 2.9))
+    for ax, draw in zip(axes, ROOMS[room]):
+        draw(ax)
+    fig.tight_layout()
     return fig
 
 

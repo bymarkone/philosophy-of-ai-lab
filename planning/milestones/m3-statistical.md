@@ -19,7 +19,7 @@ Why: the same Colab delivery as Labs 1 and 2, plus sliders.
 ## E3.1 — Part A: What is out there? (the distribution)
 Why: the one idea the four papers share. The world produces examples, some often and some rarely; learning is guessing that pattern from a handful. Built, waiting for the instructor's check.
 - [x] T3.1.1 A world you can see: commute times as a recipe and as a shaded shape, two humps and a valley.
-- [x] T3.1.2 Gallery of five real distributions: letters, word lengths, word frequencies, pixel darkness, where the ink of a 7 falls.
+- [x] T3.1.2 Gallery of real distributions in three rooms, all shown at once: language (letters, word lengths, word frequencies), images (the colours of a photograph, pixel darkness, where the ink of a 7 falls), medicine and chemistry (blood pressure, tumours, molecules in wine).
 - [x] T3.1.3 Hide it: ask people (two sliders); the guess-the-world game with five hidden worlds.
 - [x] T3.1.4 Fit humps to the dots: one hump in the valley, two humps right, ten humps on twenty people.
 - [x] T3.1.5 Make new people from the model; the one-hump model invents commuters who do not exist.

@@ -45,7 +45,7 @@ code("""
 from seminarlab.lab3.worlds import COMMUTE, SCENERY, World, Hump, mystery
 from seminarlab.lab3.humps import fit_humps
 from seminarlab.lab3.cityplots import draw_city
-from seminarlab.lab3.worldplots import draw_gallery, draw_next_words
+from seminarlab.lab3.worldplots import draw_gallery, draw_ink, draw_next_words
 
 draw_city(COMMUTE, people=fifteen, colour_groups=True, span=(-4, 72), **SCENERY,
           title="Fifteen people: at home on the map, and lined up by commute time");
@@ -67,24 +67,46 @@ Look at the outline of the crowd. That outline is the **distribution**: it says 
 md("""
 ## 2. They are everywhere
 
-Commute times are a toy. The same kind of shape sits under almost anything you can count. Pick a picture from the menu. All five are made from real data: one English book (*Alice's Adventures in Wonderland*) and 1,797 digits written by hand.
-"""),
-form("""
-#@title Distributions are everywhere { run: "auto" }
-picture = "letters in English"  #@param ["letters in English", "how long words are", "how often each word is used", "how dark a pixel is", "where the ink of a 7 falls"]
+Commute times are a toy. The same kind of shape sits under almost anything you can count or measure. Here is a small gallery with three rooms. Everything in it is real data.
 
-draw_gallery(picture);
+**Language.** One English book, *Alice's Adventures in Wonderland*.
+"""),
+code("""
+draw_gallery("language");
 """),
 md("""
-What to look for in each one.
+- **Letters.** Not all letters are equal. `e` is used more than a hundred times as often as `z`.
+- **Letters per word.** One hump, around three letters, and a tail of long words.
+- **The most used words.** A few giants (`the`, `and`, `to`) and then a tail that never seems to end. Most words are rare.
 
-- **Letters in English.** Not all letters are equal. `e` is used more than a hundred times as often as `z`.
-- **How long words are.** One hump, around three letters, and a tail of long words.
-- **How often each word is used.** A few giants (`the`, `and`, `to`) and then a tail that never seems to end. Most words are rare.
-- **How dark a pixel is.** Most of a picture is blank paper: one tall hump at the left. Then a small second hump at full ink, and little in between.
-- **Where the ink of a 7 falls.** A distribution does not have to be a curve. Lay all the 7s on top of each other and you get a picture: dark where ink is common, pale where it is rare. Nobody wrote that last picture. It is what all the writers have in common.
+**Images.** A photograph, and 1,797 digits written by hand.
+"""),
+code("""
+draw_gallery("images");
+"""),
+md("""
+- **The colours of the photograph.** Take every pixel and ask what colour it is. Two humps: the orange of the flower and the blue-green of the leaves. Almost no pixel is purple or yellow.
+- **Pixels of handwritten digits.** Most of a picture is blank paper: one tall hump at the left. Then a small second hump at full ink, and little in between.
 
-So "the world is a distribution" is not a claim about commuters. It is a way of looking at letters, words and pictures too. The next four notebooks look at language and images this way.
+A distribution does not have to be a curve. Lay all the handwritten 7s on top of each other:
+"""),
+code("""
+draw_ink(7);
+"""),
+md("""
+Dark where ink is common, pale where it is rare. Nobody wrote that last picture. It is what all the writers have in common. Change the `7` to another digit and run it again.
+
+**Medicine and chemistry.** Patients, tumours and wines.
+"""),
+code("""
+draw_gallery("medicine and chemistry");
+"""),
+md("""
+- **Blood pressure of 442 diabetes patients.** One hump. Most people are near the middle.
+- **569 breast tumours.** How big the cell nuclei are, seen under a microscope. Two humps, like the city: the benign ones and the malignant ones. But here the humps **overlap**. A nucleus of middle size could be either. That overlap is why diagnosis is hard, for a doctor and for a machine.
+- **178 wines from three kinds of grape.** How much of one family of molecules, the flavonoids, is in each. Three humps, one per grape.
+
+So "the world is a distribution" is not a claim about commuters. It is a way of looking at letters, pictures, patients and molecules. In each case the humps come from **kinds of things**: two neighbourhoods, two kinds of tumour, three grapes. Find the humps and you have found the kinds. The next four notebooks look at language and images this way.
 """),
 md("""
 ## 3. Now hide it
