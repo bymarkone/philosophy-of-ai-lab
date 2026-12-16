@@ -2,7 +2,7 @@
 
 Session 4, 15:30 to 17:00. Students in pairs on their own laptops, you project the same notebook. Same mechanics as Labs 1 and 2, except many cells now use Colab sliders and dropdowns (`#@param` forms) that re-run automatically when changed.
 
-> Note: Parts A to D are live. Part E (Pearl, 2019) is still to come.
+> Note: Parts A to E are live. These notes cover A to D; Part E (Pearl, 2019) was added after they were written and is not in the timing below.
 
 ## Timing
 

@@ -76,13 +76,24 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 
 ## E3.5 — Part E: What can data never tell it? (Pearl)
 Why: seeing is not doing.
-- Game: break the machine (find the dot). Seeing against doing on pictures.
-- The drug story with one dial for the confounder; two worlds with the same data.
+Status: IN REVIEW (built and checked locally; waiting for the instructor's read and a run on Colab).
+- [x] T3.5.1 A made-up hospital worked out exactly from a few shares: severity, the doctors' habit, who recovers (`causes.py`)
+- [x] T3.5.2 Two worlds with the same data: the North (drug harms) and the South (drug helps, given mostly to the severe) keep identical records
+- [x] T3.5.3 Doing: a coin gives the drug and the two hospitals come apart
+- [x] T3.5.4 The drug story with one dial for the doctors' habit: the records move, the drug does not
+- [x] T3.5.5 Game: five hospitals, guess from the records, then the experiment; the records are right once
+- [x] T3.5.6 Pearl's ladder as a table, with the counterfactual as the third level
+- [x] T3.5.7 Pictures: patients as figures in two groups, split by severity; the dial; the game's bars (`causeplots.py`)
+- [x] T3.5.8 Pearl quotes checked against the page image (CACM version, section "The Three-Level Causal Hierarchy" and its footnote b)
+- [x] T3.5.9 Tests: the same records, the experiment, the dial, the game
+- [x] T3.5.10 Linked from the index notebook and the README
+- [ ] T3.5.11 Check the menus and sliders on Colab itself
+- Not built: the plan's "break the machine (find the dot)" on pictures. A dot planted on the 9s did not fool the network on 4 against 9 (it flipped 2 to 5% of 4s), and Lab 2 Part E already has the dot; section 4 refers back to it.
 
 ## E3.6 — Index, instructor notes, verification
 Status: IN PROGRESS.
 - [x] T3.6.1 Index notebook `00-index.ipynb`: the five parts (D and E listed without a link until they exist), how sliders work, the thread, the papers
 - [x] T3.6.2 README links for Lab 3 (index and parts A to C)
-- [ ] T3.6.3 Link parts D and E from the index and the README once built (set their file in `tools/lab3/index.py`)
+- [x] T3.6.3 Link parts D and E from the index and the README once built (set their file in `tools/lab3/index.py`)
 - [x] T3.6.4 INSTRUCTOR.md
 - [ ] T3.6.5 All notebooks execute, pytest green, sliders checked on Colab

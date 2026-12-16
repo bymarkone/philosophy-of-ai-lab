@@ -16,8 +16,9 @@ PARTS = (
     ("D", "Can we trust what it learned?", "04-can-we-trust-it.ipynb",
      "Vapnik, 1999. Three machines learn to tell poisonous mushrooms from edible ones, and you bet on one before the new mushrooms arrive. "
      "The machine that scores perfectly on its own examples turns out the worst, and a game with three dots against four shows how to count what a machine is able to fit."),
-    ("E", "What can data never tell it?", None,
-     "Pearl, 2019. Two different worlds that produce identical data, and the gap between observing something and intervening on it."),
+    ("E", "What can data never tell it?", "05-what-data-cannot-tell.ipynb",
+     "Pearl, 2019. Two hospitals keep exactly the same records of a drug that harms in one and helps in the other. "
+     "You decide what to do from the records, then toss a coin to find out, and play five more hospitals where seeing and doing disagree."),
 )
 
 
@@ -75,5 +76,5 @@ The green lane. All five parts circle around one problem: a system has a sample 
 
 All quotes in the notebooks are taken verbatim from these papers.
 
-The texts used in Part B are *Alice's Adventures in Wonderland* by Lewis Carroll and *Die Verwandlung* by Franz Kafka (both public domain, via Project Gutenberg). The handwritten digits in Part C come from scikit-learn. The mushrooms in Part D are made up.
+The texts used in Part B are *Alice's Adventures in Wonderland* by Lewis Carroll and *Die Verwandlung* by Franz Kafka (both public domain, via Project Gutenberg). The handwritten digits in Part C come from scikit-learn. The mushrooms in Part D and the hospitals in Part E are made up.
 """)]
