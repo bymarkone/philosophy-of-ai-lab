@@ -5,18 +5,18 @@ TITLE = "Lab 3 — Learning from data"
 # (letter, title, file or None if the part is not out yet, what you will see)
 PARTS = (
     ("A", "What is out there?", "01-what-is-out-there.ipynb",
-     "The idea all four papers start from. A small city you can see whole, then only through the people you ask. "
-     "You guess its shape from a handful of them, and a wrong guess invents commuters who live in the river."),
+     "The core idea behind all four papers. We build a small synthetic city so you can see its full distribution, "
+     "then hide the map and try to recover it from a sample, seeing how a poor model invents commuters living in the river."),
     ("B", "What comes next?", "02-what-comes-next.ipynb",
-     "Shannon, 1948. A machine reads *Alice in Wonderland*, counts which letter follows which, and writes fake English. "
-     "You set how far back it looks, feed it your own text, and play against it at guessing the next letter."),
+     "Shannon, 1948. A simple letter-counting model reads *Alice in Wonderland* and generates fake English. "
+     "You adjust how far back it looks, try your own text, and compete against it at predicting the next letter."),
     ("C", "Who decides what matters?", "03-who-decides-what-matters.ipynb",
-     "Breiman, 2001. Handwritten digits, read two ways. You pick what to measure in a picture and a simple model weighs it. "
-     "Then Lab 2's network gets the raw pixels and picks for itself. It wins, and cannot say why."),
+     "Breiman, 2001. Handwritten digits classified in two ways: first using features you choose yourself for a simple model, "
+     "then feeding raw pixels straight into Lab 2's neural network, which gets higher accuracy without being able to explain its rules."),
     ("D", "Can we trust what it learned?", None,
-     "Vapnik, 1999. A machine that scores perfectly on the pictures it learned from, and what that score is worth on new ones."),
+     "Vapnik, 1999. What happens when a model scores perfectly on its training images, and what that tells you about new ones."),
     ("E", "What can data never tell it?", None,
-     "Pearl, 2019. Two worlds that produce the same data, and the difference between seeing something and doing it."),
+     "Pearl, 2019. Two different worlds that produce identical data, and the gap between observing something and intervening on it."),
 )
 
 
@@ -32,9 +32,9 @@ def cells():
 
 Session 4 · Statistical AI
 
-In Lab 2 a network learned from examples, and we looked at the network. This afternoon we look at the examples. Where do they come from? How much can a machine get out of them? And what can it never get out of them, however many there are?
+In Lab 2 we focused on how a neural network learns from examples. In this lab we shift focus to the data itself: where those examples come from, how much a system can infer from them, and what remains out of reach no matter how much data you collect.
 
-The four papers of this session give four answers, and they share one starting point: somewhere out there is a process that produces the data, and a learner sees only a sample of it. Part A sets that picture up. Parts B to E each take one paper and let you run its idea.
+The four papers in today's session approach this from different angles, all starting from the same basic picture: some process in the world generates observations, and a learning system only ever sees a sample of them. Part A introduces that framework, and Parts B through E each let you experiment directly with the central idea of one paper.
 
 ## What is in this lab
 
@@ -42,26 +42,26 @@ The four papers of this session give four answers, and they share one starting p
 |---|---|---|
 {rows}
 
-Click a part to open it in Colab. Do them in order: each one uses a word or a picture from the one before.
+Click any available part to open it in Colab. It helps to work through them in order, since each notebook builds on concepts and examples from the earlier ones.
 
 ## How to use these notebooks
 
-- Each notebook starts with a cell that fetches the code. Run it first. It takes 10 to 30 seconds.
-- The first time, Colab warns that the notebook was not authored by Google. Click **Run anyway**. The code is in the open on GitHub.
-- Run cells from top to bottom. Click a cell and press **Shift+Enter**.
-- New in this lab: many cells have **sliders and menus**. Move one and the cell runs again by itself. The code is folded away; double-click the cell if you want to read it.
-- A slider cell needs the cells above it to have run. If you see a `NameError`, run the notebook from the top.
-- Boxes marked **Try this** ask you to change something and look again. That is the point of the lab. Nothing you do can break anything. If you get lost, reload the page and start again.
+- Each notebook begins with a setup cell that fetches the lab code. Run that cell first (it usually takes 10 to 30 seconds).
+- The first time you run a notebook, Colab will warn that it wasn't authored by Google. Click **Run anyway**; all the code is public on GitHub.
+- Work through the cells from top to bottom by clicking a cell and pressing **Shift+Enter**.
+- Many cells in this lab use **sliders and dropdown menus**. Changing a control re-runs the cell automatically; the underlying code is folded away, so double-click the cell if you'd like to inspect it.
+- Slider cells depend on the cells above them having been run first. If you hit a `NameError`, run the notebook again from the top.
+- Feel free to experiment whenever a notebook suggests tweaking a parameter or editing a line of code. You can't break anything permanently, and if things get tangled up you can simply reload the page and start over.
 
 ## The thread
 
-One question runs through all five parts: a machine has a sample, and wants to know the world the sample came from.
+All five parts circle around one problem: a system has a sample of data and tries to learn something about the world that produced it.
 
-- **A** asks what that world is, and calls it a distribution: what is common and what is rare.
-- **B** shows how far plain counting goes. Shannon's machine writes passable English from counts alone, and learns its book by heart when it counts too much.
-- **C** shows why counting stops. The full table for one small picture has more lines than there will ever be pictures, so somebody has to decide what to leave out. Breiman's two cultures are two ways of deciding: a person does, or the machine does.
-- **D** asks when the machine's decision can be trusted on cases it has not seen. That is Vapnik's question.
-- **E** asks what no amount of data settles. That is Pearl's.
+- **Part A** introduces the idea of a **distribution**, capturing which outcomes are common and which are rare.
+- **Part B** tests how far simple frequency counting can go. Shannon's model generates surprisingly plausible English from counts alone, right up until it starts memorising the book.
+- **Part C** shows where plain counting runs out of steam. Even for tiny digit images, there are far too many possible pixel combinations to count directly, so someone has to decide which features matter. Breiman's two cultures capture the choice between having a human pick those features or letting the model learn them itself.
+- **Part D** (Vapnik) asks when a model's performance on training data actually carries over to unseen cases.
+- **Part E** (Pearl) looks at questions that no amount of observational data can settle on its own.
 
 ## Papers
 
@@ -70,7 +70,7 @@ One question runs through all five parts: a machine has a sample, and wants to k
 - Vapnik, V. N. (1999). An Overview of Statistical Learning Theory. *IEEE Transactions on Neural Networks* 10(5), 988–999.
 - Pearl, J. (2019). The Seven Tools of Causal Inference. *Communications of the ACM* 62(3), 54–60.
 
-Quotes in the notebooks are verbatim from these papers.
+All quotes in the notebooks are taken verbatim from these papers.
 
-The texts the machine reads in Part B are *Alice's Adventures in Wonderland* by Lewis Carroll and *Die Verwandlung* by Franz Kafka, both in the public domain, from Project Gutenberg. The handwritten digits in Part C come with scikit-learn.
+The texts used in Part B are *Alice's Adventures in Wonderland* by Lewis Carroll and *Die Verwandlung* by Franz Kafka (both public domain, via Project Gutenberg). The handwritten digits in Part C come from scikit-learn.
 """)]
