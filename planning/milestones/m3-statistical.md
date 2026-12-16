@@ -50,6 +50,7 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 - [x] T3.3.6 Notebook says that "finding its own measurements" is our reading, and that one weight per pixel does as well without a hidden layer
 - [x] T3.3.7 Breiman quotes checked against the PDF (abstract, sections 8, 9.4, 11)
 - [x] T3.3.8 Tests: measurements, the split, the rule, both learners
+- [x] T3.3.9 Section 2: the digit as a chain of conditional chances, pixel by pixel; the full table needs 2^64 - 1 numbers; made-up digits that turn into copies (`pixelchain.py`)
 
 ## E3.4 — Part D: Can we trust what it learned? (Vapnik)
 Why: a perfect score on the examples says nothing by itself.
@@ -62,4 +63,9 @@ Why: seeing is not doing.
 - The drug story with one dial for the confounder; two worlds with the same data.
 
 ## E3.6 — Index, instructor notes, verification
-- Index notebook, INSTRUCTOR.md, README links, all notebooks execute, pytest green.
+Status: IN PROGRESS.
+- [x] T3.6.1 Index notebook `00-index.ipynb`: the five parts (D and E listed without a link until they exist), how sliders work, the thread, the papers
+- [x] T3.6.2 README links for Lab 3 (index and parts A to C)
+- [ ] T3.6.3 Link parts D and E from the index and the README once built (set their file in `tools/lab3/index.py`)
+- [ ] T3.6.4 INSTRUCTOR.md
+- [ ] T3.6.5 All notebooks execute, pytest green, sliders checked on Colab

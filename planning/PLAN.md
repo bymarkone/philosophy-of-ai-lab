@@ -38,7 +38,7 @@ Source programme: `planning/archive/programme.md`.
 | E3.3 | Part C — Who decides what matters? (Breiman) | M3 | IN REVIEW |
 | E3.4 | Part D — Can we trust what it learned? (Vapnik) | M3 | PENDING |
 | E3.5 | Part E — What can data never tell it? (Pearl) | M3 | PENDING |
-| E3.6 | Index, instructor notes, verification | M3 | PENDING |
+| E3.6 | Index, instructor notes, verification | M3 | IN PROGRESS |
 | E4.x | Lab 4 epics | M4 | PENDING |
 | E5.x | Lab 5 epics | M5 | PENDING |
 

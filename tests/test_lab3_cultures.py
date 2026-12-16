@@ -93,3 +93,30 @@ def test_another_start_gives_other_weights_and_about_the_same_score():
     first, second = cultures.by_network(8, 1), cultures.by_network(8, 2)
     assert not np.allclose(first.net.W1, second.net.W1, atol=0.1)
     assert abs(first.on_new - second.on_new) < 0.04
+
+
+def test_pixel_table_counts_what_follows_what():
+    from seminarlab.lab3 import pixelchain
+
+    pictures = np.array([[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0]], bool)
+    pictures = np.hstack([pictures, np.zeros((4, 61), bool)])
+    assert pixelchain.count(pictures, 1, ()) == (1, 4)
+    assert pixelchain.count(pictures, 2, (False,)) == (2, 3)
+    assert pixelchain.count(pictures, 3, (True, True)) == (0, 1)
+    assert pixelchain.count(pictures, 3, (True, False)) == (0, 0)       # never seen: nothing to count
+    assert pixelchain.situations_seen(pictures, 3) == 3
+
+
+def test_full_table_needs_one_number_per_pixel_and_situation():
+    from seminarlab.lab3 import pixelchain
+
+    assert pixelchain.numbers_needed(pixels=3) == 1 + 2 + 4
+    assert pixelchain.numbers_needed() == 2 ** 64 - 1
+    assert sum(pixelchain.situations(k) for k in range(1, 65)) == pixelchain.numbers_needed()
+
+
+def test_full_chain_only_hands_back_pictures_it_was_given():
+    from seminarlab.lab3 import pixelchain
+
+    assert all(pixelchain.make_up(3, 63, seed)[1] for seed in range(5))
+    assert not any(pixelchain.make_up(3, 0, seed)[1] for seed in range(5))

@@ -197,3 +197,25 @@ def draw_race(sizes: tuple[int, ...] = (1, 2, 3, 4, 6, 8, 12), start: int = 1) -
     ax.set_title("New pictures read correctly", fontsize=10, color=INK, loc="left")
     fig.tight_layout()
     return fig
+
+
+def draw_made_up(digit: int = 3, look_back: int = 0, roll_again: int = 1, how_many: int = 12) -> plt.Figure:
+    """Pictures of a digit made up pixel by pixel. A red frame marks one that
+    is a copy of a picture we already had."""
+    from seminarlab.lab3 import pixelchain
+
+    made = [pixelchain.make_up(digit, look_back, seed=100 * roll_again + k) for k in range(how_many)]
+    fig, axes = plt.subplots(1, how_many, figsize=(0.78 * how_many, 1.35))
+    for ax, (picture, copy) in zip(axes, made):
+        ax.imshow(picture, cmap="Greys", vmin=0, vmax=1, interpolation="nearest")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for side in ax.spines.values():
+            side.set_color(NET if copy else "0.85")
+            side.set_linewidth(2.2 if copy else 0.8)
+    copies = sum(copy for _, copy in made)
+    fig.suptitle(f"Made-up {digit}s, each pixel drawn given the {look_back} before it.   "
+                 f"Copies of a picture we had (red frame): {copies} of {how_many}.",
+                 fontsize=10, color=INK, x=0.02, ha="left", y=1.02)
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.04, top=0.78, wspace=0.12)
+    return fig

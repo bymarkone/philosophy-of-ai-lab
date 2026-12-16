@@ -23,7 +23,7 @@ Handwritten digits. 1,797 small pictures, written by 43 people. The task is the 
 """),
 code("""
 from seminarlab.lab3 import cultures, measures
-from seminarlab.lab3.digitplots import draw_examples, draw_line_up, draw_map, draw_both_maps, draw_hidden, draw_race
+from seminarlab.lab3.digitplots import draw_examples, draw_made_up, draw_line_up, draw_map, draw_both_maps, draw_hidden, draw_race
 
 draw_examples();
 """),
@@ -33,7 +33,68 @@ We split the pictures once. 1,200 are for learning. The other 597 are put aside,
 Ten digits, so a blind guess is right 10% of the time.
 """),
 md("""
-## 2. You decide what matters
+## 2. Why not just count?
+
+Part A said: what is out there is a distribution. So there is a distribution of handwritten 3s. Part B's machine learned a book by counting what follows what. Let us learn the 3 the same way, with pixels in place of letters.
+
+To keep it small, make every pixel either **black** or **white**. Read the picture like a page, left to right and top to bottom, and call the pixels X1, X2, and so on up to X64. Then the chance of a whole picture is a chain:
+
+> P(X1) × P(X2 | X1) × P(X3 | X1, X2) × … × P(X64 | X1, …, X63)
+
+Read `P(X2=black | X1=white)` as: among the pictures where pixel 1 is white, in what share is pixel 2 black? The chain assumes nothing. It is true of any distribution at all. To learn the 3 we only have to fill in the numbers, and each number is a count. Here are the first lines of the table.
+"""),
+form("""
+#@title The table, line by line { run: "auto" }
+digit = 3  #@param {type:"slider", min:0, max:9, step:1}
+
+from seminarlab.lab3 import pixelchain
+
+print(f"We have {len(pixelchain.black_and_white(digit))} pictures of a {digit}.")
+print()
+print("\\n".join(pixelchain.first_lines(digit, pixels=3)))
+print()
+print("\\n".join(pixelchain.how_far_counting_gets(digit)))
+"""),
+md("""
+Three pixels in, and four of the seven lines are already empty. The corner of a picture is white in every 3 we have, so nothing can be counted for the case that it is black.
+
+Then look at the second table. Every pixel doubles the number of situations the table needs a line for. Pixel 16 can be in 32,768 situations, and our 3s show us 55 of them. The last pixel can be in nine billion billion situations. We have 183 pictures.
+
+So how many numbers does the whole table hold? One for pixel 1, two for pixel 2, four for pixel 3, and so on.
+"""),
+code("""
+print(f"1 + 2 + 4 + ... + 2**63 = {pixelchain.numbers_needed():,} numbers, for one digit")
+
+grey = pixelchain.numbers_needed(shades=17)       # the real pictures have 17 shades of grey, not 2
+print(f"With 17 shades of grey:   a number with {len(str(grey))} digits")
+"""),
+md("""
+Eighteen billion billion numbers, to be filled in from 183 pictures. And that is for pictures the size of a thumbnail, in black and white. Shannon stopped at two letters back because "the labor involved becomes enormous". Here it is not labour that runs out. There will never be that many pictures.
+
+You can still run the table as far as it goes. The machine below draws a new 3, pixel by pixel. **look_back** is how many of the pixels before it each pixel may depend on. At 0 every pixel is drawn by itself, which needs only 64 numbers. At 63 it is the full chain.
+"""),
+form("""
+#@title The machine draws a digit { run: "auto" }
+digit = 3  #@param {type:"slider", min:0, max:9, step:1}
+look_back = 0  #@param {type:"slider", min:0, max:63, step:1}
+roll_again = 1  #@param {type:"slider", min:1, max:20, step:1}
+
+draw_made_up(digit, look_back, roll_again);
+"""),
+md("""
+Go up slowly: 0, 2, 8, 16, 24, 40, 63.
+
+- **0.** Ink in the right places, but every pixel on its own. Ragged 3s with holes and stray dots.
+- **8 to 16.** A row is 8 pixels, so now a pixel can see the one above it. The strokes hold together.
+- **24 and more.** Red frames appear. The machine has started handing back pictures it was given.
+- **63.** The full chain, and every single picture is a copy.
+
+This is Part B's machine with four words back. A table that large, filled from 183 pictures, knows 183 pictures and nothing else.
+
+So nobody can learn a picture by counting everything. Every learner has to put something much smaller in place of the full table, and that means deciding what to leave out. The rest of this notebook is two ways of deciding.
+"""),
+md("""
+## 3. You decide what matters
 
 How do you tell a 0 from a 1? You might say: a 0 has a hole in it. That is an idea about what matters. To give it to a machine, turn it into a number that can be measured on any picture.
 
@@ -82,7 +143,7 @@ It is also a rule you can say aloud: *if ink closes in more than one pixel of pa
 A good measurement for one pair is useless for another. That is the trouble with deciding by hand: every new question needs a new idea.
 """),
 md("""
-## 3. Game: all ten digits
+## 4. Game: all ten digits
 
 Now the real task, all ten digits at once. One cut will not do, so the model gets a little bigger: it gives every measurement a weight for every digit, and adds up. It is still simple, and it still uses only what you hand it.
 
@@ -107,7 +168,7 @@ mine = cultures.by_hand(picked)
 if len(picked) > 1:
     draw_map(picked);
 print(f"You, with {{len(picked)}} measurement(s):          {{mine.on_new:.0%}} of the new pictures right")
-print(f"A network with {{len(picked)}} hidden unit(s):      {{cultures.by_network(len(picked)).on_new:.0%}}   (your opponent; section 4 says what it is)")
+print(f"A network with {{len(picked)}} hidden unit(s):      {{cultures.by_network(len(picked)).on_new:.0%}}   (your opponent; section 5 says what it is)")
 print(f"A blind guess:                        {{cultures.CHANCE:.0%}}")
 """),
 md("""
@@ -120,10 +181,10 @@ for score, names in cultures.best_sets(3):
     print(f"{score:.0%}   " + ",  ".join(names))
 """),
 md("""
-With three measurements from this list nobody gets above 60%. And look how close the ten best are to each other. We come back to that in section 6.
+With three measurements from this list nobody gets above 60%. And look how close the ten best are to each other. We come back to that in section 7.
 """),
 md("""
-## 4. Let the machine decide
+## 5. Let the machine decide
 
 The other answer: do not measure anything. Give the machine the 64 raw pixels and let it work out what to look at.
 
@@ -176,16 +237,18 @@ md("""
 That is as good as the network, even a little better. So the hidden layer is not what wins here. What wins is giving up on choosing by hand, and letting the weights be learned from 1,200 examples. The hidden layer is in this notebook because it lets us ask the next question: when a machine has to describe a picture in a few numbers of its own, what does it pick?
 """),
 md("""
-## 5. Open the box
+## 6. Open the box
 
-Set the slider in section 4 to 8 and look at the squares again. Try to name them, the way you could name `ink in the top half`.
+Set the slider in section 5 to 8 and look at the squares again. Try to name them, the way you could name `ink in the top half`.
 
 You cannot. A unit likes ink in one spot, dislikes it two pixels further on, and has a view on forty other pixels as well. Its five favourite pictures help a little: one unit clearly cares about 0s, another about 1s. But others like a 2, a 3 and a 1 at once, and no word fits that.
 
-This is the price. Your rule from section 2 fits in one sentence and gets one pair of digits right. The network gets all ten right 96% of the time, and what it has to say for itself is 8 × 64 weights.
+Count the numbers each side learned. Your three measurements with their weights: 40 numbers. The network with eight hidden units: 610. Both are nothing next to the eighteen billion billion of section 2. Each has thrown almost all of the table away. They differ in who decided what to keep.
+
+This is the price. Your rule from section 3 fits in one sentence and gets one pair of digits right. The network gets all ten right 96% of the time, and what it has to say for itself is 8 × 64 weights.
 """),
 md("""
-## 6. Train it again
+## 7. Train it again
 
 The network starts from random weights. **start** picks a different random start. Same network, same pictures, same rule.
 """),
@@ -211,7 +274,7 @@ He had tried it on a network himself:
 
 > "I once ran a small neural net 100 times on simple three-dimensional data reselecting the initial weights to be small and random on each run. I found 32 distinct minima, each of which gave a different picture, and having about equal test set error."
 
-But the simple, readable models do not escape. Scroll back to the ten best sets of three in section 3. They are within a few points of each other. One says the hole matters. Another does not use the hole at all and says the top right corner matters. Breiman's own example is of that kind, and his comment on it is:
+But the simple, readable models do not escape. Scroll back to the ten best sets of three in section 4. They are within a few points of each other. One says the hole matters. Another does not use the hole at all and says the top right corner matters. Breiman's own example is of that kind, and his comment on it is:
 
 > "Which one is better? The problem is that each one tells a different story about which variables are important."
 """),
@@ -222,11 +285,11 @@ Breiman's paper opens like this:
 
 > "There are two cultures in the use of statistical modeling to reach conclusions from data. One assumes that the data are generated by a given stochastic data model. The other uses algorithmic models and treats the data mechanism as unknown."
 
-Section 2 and 3 were the first culture, in miniature: a person says what the world is like inside, and the data only fills in a few numbers. Section 4 was the second: nobody says anything about the inside, and the machine is judged by one thing, how well it predicts new cases. In 2001 Breiman reckoned that 98% of statisticians belonged to the first.
+Sections 3 and 4 were the first culture, in miniature: a person says what the world is like inside, and the data only fills in a few numbers. Section 5 was the second: nobody says anything about the inside, and the machine is judged by one thing, how well it predicts new cases. In 2001 Breiman reckoned that 98% of statisticians belonged to the first.
 
 One caution. Breiman does not talk about a machine "finding its own measurements". For him the network is a black box that predicts well, and that is all he needs from it. Reading the hidden layer as a description the machine has learned is a later way of talking, and in this notebook it is ours.
 
-What you saw in sections 4 and 5 he calls a dilemma:
+What you saw in sections 5 and 6 he calls a dilemma:
 
 > "Accuracy generally requires more complex prediction methods. Simple and interpretable functions do not make the most accurate predictors."
 >
@@ -238,6 +301,6 @@ And he reports how it is usually settled:
 >
 > — section 11
 
-**For the room.** A machine reads your scan. One version gets 83 cases in 100 right and can say why, in a sentence a doctor can check. The other gets 96 right and can show you 512 weights. Which one do you want? And does your answer change after section 6, where the first kind of machine also told ten different stories?
+**For the room.** A machine reads your scan. One version gets 83 cases in 100 right and can say why, in a sentence a doctor can check. The other gets 96 right and can show you 512 weights. Which one do you want? And does your answer change after section 7, where the first kind of machine also told ten different stories?
 """),
     ]

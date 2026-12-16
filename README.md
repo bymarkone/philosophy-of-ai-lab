@@ -26,7 +26,16 @@ Each lab is a few short notebooks. Open them in Google Colab, press run, read, c
 | D | A hidden layer | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab2/04-a-hidden-layer.ipynb) |
 | E | What did it learn? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab2/05-what-did-it-learn.ipynb) |
 
-Labs 3 to 5 follow, one per session.
+## Lab 3 — Learning from data (Session 4)
+
+| | Notebook | Open |
+|---|---|---|
+| 0 | Index: what this lab is | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/00-index.ipynb) |
+| A | What is out there? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/01-what-is-out-there.ipynb) |
+| B | What comes next? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/02-what-comes-next.ipynb) |
+| C | Who decides what matters? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/03-who-decides-what-matters.ipynb) |
+
+Parts D and E of Lab 3 are still to come. Labs 4 and 5 follow, one per session.
 
 ## Running locally
 
