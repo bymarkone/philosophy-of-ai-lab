@@ -101,6 +101,13 @@ def _crowd(ax: plt.Axes, span: tuple[float, float], world: World | None, people:
     if model is not None:
         ax.plot(xs, np.minimum(model.height(xs) * scale, top * 2), color=MODEL, lw=2.2,
                 label="the model's guess", zorder=4)
+        if len(model.humps) > 1:
+            for k, (share, h) in enumerate(zip(model.shares, model.humps)):
+                alone = World((h,)).height(xs) * share * scale
+                ax.plot(xs, np.minimum(alone, top * 2), color=MODEL, lw=0.8, alpha=0.7, zorder=3.5,
+                        label="each of its humps" if k == 0 else None)
+        ax.scatter([h.centre for h in model.humps], np.full(len(model.humps), top * 0.03), marker="^", s=90,
+                   color=MODEL, edgecolor="white", lw=0.8, zorder=5, clip_on=False, label="the middle of a hump")
     ax.set_ylim(0, top)
     ax.set_yticks([])
     ax.set_ylabel("how many", color=GREY, fontsize=9)
