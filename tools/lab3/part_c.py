@@ -16,7 +16,7 @@ def size_table() -> str:
     rows = pixelchain.numbers_for_other_pictures()
     if len(rows) != len(SAMPLES):
         raise ValueError("Every row of the table needs one sample picture.")
-    lines = ["| | picture | each pixel is | numbers in the full table |", "|---|---|---|---|"]
+    lines = ["| | picture | each pixel is | number of parameters of the full joint |", "|---|---|---|---|"]
     lines += [f'| <img src="{raw(f"labs/lab3/img/{sample}.png")}" width="72"> | {picture} | {pixel_is} | {number} |'
               for sample, (picture, pixel_is, number) in zip(SAMPLES, rows)]
     return "\n".join(lines)
@@ -39,8 +39,8 @@ Handwritten digits. 1,797 small pictures, written by 43 people. The task is the 
 """),
 code("""
 from seminarlab.lab3 import cultures, measures
-from seminarlab.lab3.chainplots import draw_chain_line, draw_whole_table
-from seminarlab.lab3.digitplots import draw_examples, draw_made_up, draw_line_up, draw_map, draw_both_maps, draw_hidden, draw_race
+from seminarlab.lab3.chainplots import draw_chain_line
+from seminarlab.lab3.digitplots import draw_examples, draw_line_up, draw_map, draw_both_maps, draw_hidden, draw_race
 
 draw_examples();
 """),
@@ -79,50 +79,16 @@ Here is that count, and the same count for other pictures. The first three rows 
 
 Only the first row is a number you could do anything with, and we have 183 pictures of a 3 to fill it from. For comparison: the atoms in the visible universe are usually put at about 10 to the power 80, a number with 81 digits. A picture of 9 by 9 pixels in full colour is smaller than an app icon, and its table would need a number with 586 digits. A photograph from a phone has millions of pixels.
 
-### A table small enough to see
-
-Nobody can look at a table that size. So make the picture smaller until the table fits on the screen. Cut away the outer ring of pixels and turn every block of four into one pixel, black or white. The picture is now 3 by 3. Nine pixels can make 512 different pictures, and the full table is just that: one line for each of them.
-
-Below are all 512. Where one of our pictures lands, the small picture is in full ink, and the number under it says how many landed there.
-"""),
-code("""
-draw_whole_table(digit=3);
-"""),
-md("""
-This is everything there is to know about a 3 of nine pixels, and it is a sheet of counts. 183 pictures land on 41 of the 512. The most common one turns up 22 times. The other 471 lines are empty, and the table cannot say whether those pictures are impossible 3s or 3s that nobody happened to write.
-
-Two things to take from it. A picture of nine pixels is too small to read: you would not know these were 3s. And even this table is mostly empty.
-
-Now go back up. One more pixel, and the sheet is twice as large. The real pictures have 64 pixels, not 9. That is this sheet doubled 55 times: 36 million billion sheets like this one, for a picture that is still only black and white.
-
-You can still run the table as far as it goes. The machine below draws a new 3, pixel by pixel. **look_back** is how many of the pixels before it each pixel may depend on. At 0 every pixel is drawn by itself, which needs only 64 numbers. At 63 it is the full chain.
-"""),
-form("""
-#@title The machine draws a digit { run: "auto" }
-digit = 3  #@param {type:"slider", min:0, max:9, step:1}
-look_back = 0  #@param {type:"slider", min:0, max:63, step:1}
-roll_again = 1  #@param {type:"slider", min:1, max:20, step:1}
-
-draw_made_up(digit, look_back, roll_again);
-"""),
-md("""
-Go up slowly: 0, 2, 8, 16, 24, 40, 63.
-
-- **0.** Ink in the right places, but every pixel on its own. Ragged 3s with holes and stray dots.
-- **8 to 16.** A row is 8 pixels, so now a pixel can see the one above it. The strokes hold together.
-- **24 and more.** Red frames appear. The machine has started handing back pictures it was given.
-- **63.** The full chain, and every single picture is a copy.
-
-This is Part B's machine with four words back. A table that large, filled from 183 pictures, knows 183 pictures and nothing else.
-
 So nobody can learn a picture by counting everything. Every learner has to put something much smaller in place of the full table, and that means deciding what to leave out. The rest of this notebook is two ways of deciding.
 """),
 md("""
 ## 3. You decide what matters
 
-How do you tell a 0 from a 1? You might say: a 0 has a hole in it. That is an idea about what matters. To give it to a machine, turn it into a number that can be measured on any picture.
+How do you tell a 4 from a 6? Say it the way you would say it to a child: *a 4 is written mostly at the top, a 6 has its weight at the bottom.*
 
-A picture is 8 rows of 8 pixels. Each pixel is a number from 0 (paper) to 1 (full ink). Here are two measurements, written out. This is the only code in this notebook you need to read.
+That sentence is an idea about what matters. This section takes it to a machine in three steps.
+
+**Step 1. Turn the idea into a number.** A machine cannot use "mostly at the top". It can use a number. So add up the ink in the top half of the picture. A picture is 8 rows of 8 pixels, and each pixel is a number from 0 (paper) to 1 (full ink). Here is the whole measurement. This is the only code in this notebook you need to read.
 """),
 code("""
 from seminarlab.lab3 import digits
@@ -130,39 +96,37 @@ from seminarlab.lab3 import digits
 def ink_in_the_top_half(picture):
     return picture[:4].sum()                      # add up the first four rows
 
-def left_and_right_alike(picture):
-    mirrored = picture[:, ::-1]                   # the picture, flipped left to right
-    return -abs(picture - mirrored).sum()         # 0 if both sides match, more negative the less they do
-
-a_zero, a_one = digits.of(0)[0], digits.of(1)[0]
-for name, picture in (("a 0", a_zero), ("a 1", a_one)):
-    print(f"{name}:  ink in the top half {ink_in_the_top_half(picture):5.1f}    "
-          f"left and right alike {left_and_right_alike(picture):6.1f}    "
-          f"paper closed in by ink {measures.closed_in(picture)}")
+for digit in (4, 6):
+    values = [ink_in_the_top_half(picture) for picture in digits.of(digit)]
+    print(f"eight {digit}s:  " + "  ".join(f"{v:4.1f}" for v in values[:8]) + f"     all the {digit}s on average: {sum(values) / len(values):.1f}")
 """),
 md("""
-The third number is the hole: how many paper pixels are closed in by ink, so that you cannot reach them from the edge without crossing a stroke. The 0 has 8 of them. The 1 has none.
+Every picture now has one number. On average the idea holds: a 4 has more ink in the top half than a 6. But look at the single pictures. Some 6s have more than some 4s.
 
-Now the simplest model there is. One measurement and one cut: below the cut say one digit, above it say the other. In the picture every digit stands at its own value, like the people in Part A.
+**Step 2. Line the pictures up.** Below, every picture stands at its own number, like the people in Part A. Less ink at the top is on the left, more is on the right.
+
+**Step 3. One cut.** This is all the machine does. It picks one place to cut the line. Left of the cut it says 6, right of it it says 4. It does not cut halfway between the two averages. It tries every place, counts how many of the pictures to learn from each one gets right, and keeps the best. Then it is scored on the new pictures.
 """),
 form(f"""
 #@title Two digits, one measurement {{ run: "auto" }}
-measurement = "paper closed in by ink"  #@param {MENU[:-len(', "my own measurement"]')] + ']'}
-digit_a = 0  #@param {{type:"slider", min:0, max:9, step:1}}
-digit_b = 1  #@param {{type:"slider", min:0, max:9, step:1}}
+measurement = "ink in the top half"  #@param {MENU[:-len(', "my own measurement"]')] + ']'}
+digit_a = 4  #@param {{type:"slider", min:0, max:9, step:1}}
+digit_b = 6  #@param {{type:"slider", min:0, max:9, step:1}}
 
 draw_line_up(measurement, digit_a, digit_b);
 """),
 md("""
-Two humps, far apart, and a cut between them. Part A said that humps come from kinds of things. Here you chose a measurement that pulls the two kinds apart, and the rule gets every new picture right.
+Three new pictures in four. The idea is true and it is not enough: the two piles run into each other, and no cut can separate what lies in the same place.
 
-It is also a rule you can say aloud: *if ink closes in more than one pixel of paper, it is a 0.* Anyone can check it, argue with it, and see why it fails when it fails.
+Notice what you and the machine each did. You said what to look at. The machine only found the place to cut. And the result is a rule you can say aloud: *more than 7 of ink in the top half, and it is a 4.* Anyone can check it, argue with it, and see why it fails when it fails.
+
+So have a better idea. What a 4 has and a 6 does not is the stroke on the upper right. Change the measurement to `ink in the top right corner`. The piles move apart and the rule gets 88% right.
 
 **Try this.**
 
-- Keep 0 against 1 and change the measurement to `ink in total`. The humps fall on top of each other. A 0 and a 1 use about the same amount of ink.
-- Go back to `paper closed in by ink` and set the digits to 3 and 8. An 8 has two holes, but the pictures are small, and in about one 8 out of four the holes have filled with ink. Now try `ink in the middle`.
-- 4 against 9 is the hard one. Find the best measurement you can. Nothing on the list gets above 90%.
+- Set the digits to 0 and 1 and the measurement to `paper closed in by ink`. It counts the paper pixels you cannot reach from the edge without crossing a stroke: the hole in the 0. Every new picture is right.
+- Keep 0 against 1 and change the measurement to `ink in total`. The piles fall on top of each other. A 0 and a 1 use about the same amount of ink.
+- 4 against 9 is the hard one. Find the best measurement you can. Nothing on the list gets to 90%.
 
 A good measurement for one pair is useless for another. That is the trouble with deciding by hand: every new question needs a new idea.
 """),
@@ -205,7 +169,7 @@ for score, names in cultures.best_sets(3):
     print(f"{score:.0%}   " + ",  ".join(names))
 """),
 md("""
-With three measurements from this list nobody gets above 60%. And look how close the ten best are to each other. We come back to that in section 7.
+With three measurements from this list nobody gets above 60%. And look how close the ten best are to each other. We come back to that in section 6.
 """),
 md("""
 ## 5. Let the machine decide
@@ -244,13 +208,18 @@ code("""
 draw_race();
 """),
 md("""
-And here is what "its own measurements" looks like. On the left, the two best hand-made measurements. On the right, a network with two hidden units. Both describe a picture with two numbers, so both can be drawn as a map.
+And here is what "its own measurements" looks like. To draw a map we need exactly two numbers for each picture, so both sides are held down to two.
+
+- **On the left, by hand.** The two best hand-made measurements. Where a picture sits is its value on each.
+- **On the right, the network.** A network with only two hidden units. Where a picture sits is what its two units say about it.
+
+Two hidden units is a network made small on purpose. That is why it gets only about 40% here: all 64 pixels have to pass through two numbers, and two numbers cannot keep ten digits apart. The network with eight units from the slider above gets 96%, but eight numbers cannot be drawn as a map.
 """),
 code("""
 draw_both_maps(("ink in the top right corner", "paper closed in by ink"));
 """),
 md("""
-Both get fewer than half right. But look at what each did with its two numbers. The hand-made map leaves most digits in one heap along the bottom. The network pushed the 4s into one corner, the 7s into another and the 6s into a third. Nobody told it to group them. Sorting the pictures by kind is simply what makes fewer mistakes.
+Both get fewer than half right, and by hand is even a little ahead. But look at what each did with its two numbers. The hand-made map leaves most digits in one heap along the bottom. The network pushed the 4s into one corner, the 7s into another and the 6s into a third. Nobody told it to group them. Sorting the pictures by kind is simply what makes fewer mistakes.
 
 **A fair warning.** These digits are easy. The next cell skips the hidden layer and gives the model one weight for every pixel and digit.
 """),
@@ -261,20 +230,9 @@ md("""
 That is as good as the network, even a little better. So the hidden layer is not what wins here. What wins is giving up on choosing by hand, and letting the weights be learned from 1,200 examples. The hidden layer is in this notebook because it lets us ask the next question: when a machine has to describe a picture in a few numbers of its own, what does it pick?
 """),
 md("""
-## 6. Open the box
+## 6. Train it again
 
-Set the slider in section 5 to 8 and look at the squares again. Try to name them, the way you could name `ink in the top half`.
-
-You cannot. A unit likes ink in one spot, dislikes it two pixels further on, and has a view on forty other pixels as well. Its five favourite pictures help a little: one unit clearly cares about 0s, another about 1s. But others like a 2, a 3 and a 1 at once, and no word fits that.
-
-Count the numbers each side learned. Your three measurements with their weights: 40 numbers. The network with eight hidden units: 610. Both are nothing next to the eighteen billion billion of section 2. Each has thrown almost all of the table away. They differ in who decided what to keep.
-
-This is the price. Your rule from section 3 fits in one sentence and gets one pair of digits right. The network gets all ten right 96% of the time, and what it has to say for itself is 8 × 64 weights.
-"""),
-md("""
-## 7. Train it again
-
-The network starts from random weights. **start** picks a different random start. Same network, same pictures, same rule.
+The network starts from random weights. **start** picks a different random start. Everything else stays the same: eight hidden units, the same pictures, the same training rule.
 """),
 form("""
 #@title Same network, another start { run: "auto" }
@@ -284,23 +242,18 @@ draw_hidden(cultures.by_network(8, start));
 print("Right on new pictures, for starts 1 to 10:  " + "  ".join(f"{cultures.by_network(8, s).on_new:.0%}" for s in range(1, 11)))
 """),
 md("""
-The score hardly moves: between 95% and 97% for all ten starts. The squares are different every time. Unit 1 of one run has nothing to do with unit 1 of the next. Ten networks, ten different sets of measurements, one result.
+Two things to see as you move the slider.
 
-So if you did manage to read a story off the squares, which run's story would be the true one?
+- **The score stays.** Between 95% and 97% for all ten starts.
+- **The squares change.** Unit 1 of one run has nothing to do with unit 1 of the next.
 
-Breiman has a name for this, from a Japanese film in which four witnesses tell four different stories of the same event:
+Ten networks, ten different sets of measurements, one result. Breiman calls this the Rashomon Effect, after a Japanese film in which four witnesses tell four different stories of the same event:
 
 > "What I call the Rashomon Effect is that there is often a multitude of different descriptions [equations f(x)] in a class of functions giving about the same minimum error rate."
 >
 > — Breiman, *Statistical Modeling: The Two Cultures*, section 8
 
-He had tried it on a network himself:
-
-> "I once ran a small neural net 100 times on simple three-dimensional data reselecting the initial weights to be small and random on each run. I found 32 distinct minima, each of which gave a different picture, and having about equal test set error."
-
-But the simple, readable models do not escape. Scroll back to the ten best sets of three in section 4. They are within a few points of each other. One says the hole matters. Another does not use the hole at all and says the top right corner matters. Breiman's own example is of that kind, and his comment on it is:
-
-> "Which one is better? The problem is that each one tells a different story about which variables are important."
+The hand-made models do the same. The ten best sets of three in section 4 are within a few points of each other, and they do not use the same measurements.
 """),
 md("""
 ## For the room
@@ -313,7 +266,7 @@ Sections 3 and 4 were the first culture, in miniature: a person says what the wo
 
 One caution. Breiman does not talk about a machine "finding its own measurements". For him the network is a black box that predicts well, and that is all he needs from it. Reading the hidden layer as a description the machine has learned is a later way of talking, and in this notebook it is ours.
 
-What you saw in sections 5 and 6 he calls a dilemma:
+What you saw in section 5 he calls a dilemma:
 
 > "Accuracy generally requires more complex prediction methods. Simple and interpretable functions do not make the most accurate predictors."
 >
@@ -325,6 +278,6 @@ And he reports how it is usually settled:
 >
 > — section 11
 
-**For the room.** A machine reads your scan. One version gets 83 cases in 100 right and can say why, in a sentence a doctor can check. The other gets 96 right and can show you 512 weights. Which one do you want? And does your answer change after section 7, where the first kind of machine also told ten different stories?
+**For the room.** A machine reads your scan. One version gets 83 cases in 100 right and can say why, in a sentence a doctor can check. The other gets 96 right and can show you 512 weights. Which one do you want? And does your answer change after section 6, where the first kind of machine also told ten different stories?
 """),
     ]

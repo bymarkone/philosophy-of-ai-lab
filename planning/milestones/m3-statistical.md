@@ -55,6 +55,9 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 - [x] T3.3.11 The whole table for a picture shrunk to 3 by 3: all 512 possible pictures with the count of ours under each, as a static picture (`chainplots.py`)
 - [x] T3.3.12 Static table of the numbers the full table needs for other pictures, 3 by 3 to 64 by 64, black and white to full colour, each row with a sample picture (`tools/lab3/samples.py` writes them to `labs/lab3/img`)
 - [x] T3.3.13 Section 2 cut down: the printed first lines of the table, the pixel-by-pixel walk-through and the 2^64 cell are gone; the chain view leads straight to the table of sizes
+- [x] T3.3.14 Notebook shortened: the 3 by 3 sheet and the machine that draws made-up digits are out of section 2 (their code stays in `chainplots.py`, `digitplots.py` and `pixelchain.py`, unused by the notebook)
+- [x] T3.3.15 Section 3 rewritten in plainer steps around 4 against 6: the idea, the number (ink in the top half), the line-up, the one cut; then a sharper idea (top right corner)
+- [x] T3.3.16 Section 6 ("Open the box") removed; "Train it again" is section 6 now, cut down to the slider, two observations and one Breiman quote
 
 ## E3.4 — Part D: Can we trust what it learned? (Vapnik)
 Why: a perfect score on the examples says nothing by itself.
