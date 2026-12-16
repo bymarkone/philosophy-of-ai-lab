@@ -1,9 +1,25 @@
-from tools.nb import code, form, md, setup
+from tools.nb import code, form, md, raw, setup
 
 MENU = ('["ink in total", "ink in the top half", "ink in the bottom half", "ink on the left", "ink on the right", '
         '"ink in the top right corner", "ink in the bottom left corner", "ink in the middle", "left and right alike", '
         '"top and bottom alike", "strokes across the middle", "paper closed in by ink", "my own measurement"]')
 MENU_OR_NONE = MENU.replace('["', '["(none)", "', 1)
+
+# the sample picture for each row of pixelchain.OTHER_PICTURES, in the same order (made by tools/lab3/samples.py)
+SAMPLES = ("3x3-bw", "8x8-bw", "8x8-grey", "9x9-bw", "64x64-bw", "3x3-colour", "9x9-colour", "64x64-colour")
+
+
+def size_table() -> str:
+    """The table of sizes as markdown: a sample picture and the count for each kind of picture."""
+    from seminarlab.lab3 import pixelchain
+
+    rows = pixelchain.numbers_for_other_pictures()
+    if len(rows) != len(SAMPLES):
+        raise ValueError("Every row of the table needs one sample picture.")
+    lines = ["| | picture | each pixel is | numbers in the full table |", "|---|---|---|---|"]
+    lines += [f'| <img src="{raw(f"labs/lab3/img/{sample}.png")}" width="72"> | {picture} | {pixel_is} | {number} |'
+              for sample, (picture, pixel_is, number) in zip(SAMPLES, rows)]
+    return "\n".join(lines)
 
 
 def cells():
@@ -23,7 +39,7 @@ Handwritten digits. 1,797 small pictures, written by 43 people. The task is the 
 """),
 code("""
 from seminarlab.lab3 import cultures, measures
-from seminarlab.lab3.chainplots import draw_black_and_white, draw_chain_line, draw_whole_table
+from seminarlab.lab3.chainplots import draw_chain_line, draw_whole_table
 from seminarlab.lab3.digitplots import draw_examples, draw_made_up, draw_line_up, draw_map, draw_both_maps, draw_hidden, draw_race
 
 draw_examples();
@@ -54,57 +70,14 @@ picture = 1  #@param {type:"slider", min:1, max:170, step:1}
 
 draw_chain_line(digit, pixel, picture);
 """),
-md("""
-Move **pixel** up one step at a time, on picture 1 of the 3s.
+md(f"""
+That was one line. The full table has a line for every pixel, in every situation the pixels before it can be in. For our digits in black and white that is 1 + 2 + 4 + … + 2^63 numbers.
 
-- **Pixel 1.** Nothing is given, so all 183 pictures count.
-- **Pixel 6.** Five pixels are given. 68 pictures still agree with them.
-- **Pixel 10.** 29 pictures agree.
-- **Pixel 11.** One picture agrees, and it is the picture you are looking at.
+Here is that count, and the same count for other pictures. The first three rows show one of our 3s. The other rows show one photograph of a flower, made as small as the row says. "Full colour" is what a screen shows: 16.7 million colours for every pixel.
 
-From pixel 11 to pixel 64 it stays that way. The line asks what other 3s do in this situation, and no other 3 was ever in it.
+{size_table()}
 
-Try another **picture**. Some keep company for longer, but half of the 3s are alone by pixel 29 and all but two by pixel 56. The two are pictures 17 and 127. In black and white they are the same picture, so each has the other to the last pixel.
-
-That was one line. The whole table, every line of it, **is** the model of a black-and-white 3. There is nothing else in it: no stroke, no curve, no idea of what a 3 is. Only counts. Fill in every line and you have the distribution of 3s itself. You could ask it how likely any picture is, and you could draw new 3s from it.
-
-These are the pictures it is a model of.
-"""),
-code("""
-draw_black_and_white(digit=3);
-"""),
-md("""
-And here is how the table starts: every line for the first three pixels, with the count behind it. Under it, how many lines each later pixel needs.
-"""),
-code("""
-from seminarlab.lab3 import pixelchain
-
-print(f"We have {len(pixelchain.black_and_white(3))} pictures of a 3.")
-print()
-print("\\n".join(pixelchain.first_lines(3, pixels=3)))
-print()
-print("\\n".join(pixelchain.how_far_counting_gets(3)))
-"""),
-md("""
-Three pixels in, and four of the seven lines are already empty. The corner of a picture is white in every 3 we have, so nothing can be counted for the case that it is black.
-
-Then look at the second table. Every pixel doubles the number of situations the table needs a line for. Pixel 16 can be in 32,768 situations, and our 3s show us 55 of them. The last pixel can be in nine billion billion situations. We have 183 pictures.
-
-So how many numbers does the whole table hold? One for pixel 1, two for pixel 2, four for pixel 3, and so on.
-"""),
-code("""
-print(f"1 + 2 + 4 + ... + 2**63 = {pixelchain.numbers_needed():,} numbers, for one digit")
-"""),
-md("""
-Eighteen billion billion numbers, to be filled in from 183 pictures. Shannon stopped at two letters back because "the labor involved becomes enormous". Here it is not labour that runs out. There will never be that many pictures.
-
-And that is for pictures the size of a thumbnail, in black and white. Here is the same count for other pictures. "Full colour" is what a screen shows: 16.7 million colours for every pixel.
-"""),
-code("""
-print("\\n".join(pixelchain.numbers_for_other_pictures()))
-"""),
-md("""
-Only the first row is a number you could do anything with. For comparison: the atoms in the visible universe are usually put at about 10 to the power 80, a number with 81 digits. A picture of 9 by 9 pixels in full colour is smaller than an app icon, and its table would need a number with 586 digits. A photograph from a phone has millions of pixels.
+Only the first row is a number you could do anything with, and we have 183 pictures of a 3 to fill it from. For comparison: the atoms in the visible universe are usually put at about 10 to the power 80, a number with 81 digits. A picture of 9 by 9 pixels in full colour is smaller than an app icon, and its table would need a number with 586 digits. A photograph from a phone has millions of pixels.
 
 ### A table small enough to see
 

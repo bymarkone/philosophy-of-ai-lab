@@ -184,9 +184,8 @@ def in_words(number: int) -> str:
     return f"{number:,}" if long <= WRITTEN_OUT_UP_TO else f"a number with {long:,} digits"
 
 
-def numbers_for_other_pictures() -> list[str]:
-    """The size of the full table for a few kinds of picture, as lines to print."""
-    lines = [f"{'picture':<22}{'each pixel is':<22}numbers in the full table"]
-    lines += [f"{picture:<22}{pixel_is:<22}{in_words(numbers_needed(pixels, shades))}"
-              for picture, pixel_is, pixels, shades in OTHER_PICTURES]
-    return lines
+def numbers_for_other_pictures() -> list[tuple[str, str, str]]:
+    """The size of the full table for a few kinds of picture: what the picture
+    is, what a pixel can be, and how many numbers the table holds."""
+    return [(picture, pixel_is, in_words(numbers_needed(pixels, shades)))
+            for picture, pixel_is, pixels, shades in OTHER_PICTURES]

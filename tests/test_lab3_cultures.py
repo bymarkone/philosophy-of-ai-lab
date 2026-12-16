@@ -171,5 +171,5 @@ def test_numbers_for_other_pictures_are_counted_not_guessed():
     assert pixelchain.in_words(2 ** 64 - 1) == "18,446,744,073,709,551,615"
     assert pixelchain.in_words(pixelchain.numbers_needed(9, pixelchain.FULL_COLOUR)) == "a number with 66 digits"
     rows = pixelchain.numbers_for_other_pictures()
-    assert len(rows) == len(pixelchain.OTHER_PICTURES) + 1              # a heading, then one row each
-    assert "511" in rows[1] and "29,593 digits" in rows[-1]
+    assert rows[0] == ("3 by 3", "black or white", "511")
+    assert rows[-1] == ("64 by 64", "full colour", "a number with 29,593 digits")
