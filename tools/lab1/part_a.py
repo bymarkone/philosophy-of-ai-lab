@@ -126,7 +126,7 @@ Checkers was solved in 2007, after eighteen years of computing. The answer is a 
 md("""
 ## 3. Chess
 
-Same again. Chess has around 20 choices at the first move and around 35 in the middle of a game. We count the first five layers. The fifth takes a while, which is itself the point.
+Same again. Chess has around 20 choices at the first move and around 35 in the middle of a game. We count the first four layers (the Try this below adds the fifth, which takes a while and is itself the point).
 """),
 code("""
 import chess

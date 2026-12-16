@@ -113,7 +113,10 @@ measurement = "ink in the top half"  #@param {MENU[:-len(', "my own measurement"
 digit_a = 4  #@param {{type:"slider", min:0, max:9, step:1}}
 digit_b = 6  #@param {{type:"slider", min:0, max:9, step:1}}
 
-draw_line_up(measurement, digit_a, digit_b);
+if digit_a == digit_b:
+    print("Pick two different digits to compare.")
+else:
+    draw_line_up(measurement, digit_a, digit_b);
 """),
 md("""
 Three new pictures in four. The idea is true and it is not enough: the two piles run into each other, and no cut can separate what lies in the same place.
@@ -126,7 +129,7 @@ So have a better idea. What a 4 has and a 6 does not is the stroke on the upper 
 
 - Set the digits to 0 and 1 and the measurement to `paper closed in by ink`. It counts the paper pixels you cannot reach from the edge without crossing a stroke: the hole in the 0. Every new picture is right.
 - Keep 0 against 1 and change the measurement to `ink in total`. The piles fall on top of each other. A 0 and a 1 use about the same amount of ink.
-- 4 against 9 is the hard one. Find the best measurement you can. Nothing on the list gets to 90%.
+- 4 against 9 is the hard one. Find the best measurement you can. Even the best measurement on the list stops around 90%.
 
 A good measurement for one pair is useless for another. That is the trouble with deciding by hand: every new question needs a new idea.
 """),
@@ -232,7 +235,7 @@ That is as good as the network, even a little better. So the hidden layer is not
 md("""
 ## 6. Train it again
 
-The network starts from random weights. **start** picks a different random start. Everything else stays the same: eight hidden units, the same pictures, the same training rule.
+The network starts from random weights. **start** picks a different random start. Everything else stays the same: eight hidden units, the same pictures, the same training rule. *(The first run takes around 20 seconds on Colab while it trains all ten networks; after that, moving the slider is instant.)*
 """),
 form("""
 #@title Same network, another start { run: "auto" }
@@ -278,6 +281,6 @@ And he reports how it is usually settled:
 >
 > — section 11
 
-**For the room.** A machine reads your scan. One version gets 83 cases in 100 right and can say why, in a sentence a doctor can check. The other gets 96 right and can show you 512 weights. Which one do you want? And does your answer change after section 6, where the first kind of machine also told ten different stories?
+**For the room.** A machine reads your scan. One version gets 83 cases in 100 right and can say why, in a sentence a doctor can check. The other gets 96 right and can show you over 500 weights. Which one do you want? And does your answer change after section 6, where the first kind of machine also told ten different stories?
 """),
     ]

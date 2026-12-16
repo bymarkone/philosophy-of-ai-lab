@@ -14,7 +14,7 @@ class Event(NamedTuple):
 
 
 LANES = ("Foundations", "Symbolic", "Neural", "Statistical")
-SESSION = {"Foundations": "Session 1", "Symbolic": "Session 2, this lab", "Neural": "Sessions 3 and 5", "Statistical": "Session 4"}
+SESSION = {"Foundations": "Session 1", "Symbolic": "Session 2", "Neural": "Sessions 3 and 5", "Statistical": "Session 4"}
 COLOUR = {"Foundations": "0.35", "Symbolic": "#1f618d", "Neural": "#b03a2e", "Statistical": "#5b7f3a"}
 WINTERS = ((1974, 1980, "first winter"), (1987, 1993, "second winter"))
 SPAN = (1934, 2026)

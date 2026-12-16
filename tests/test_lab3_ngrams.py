@@ -4,7 +4,7 @@ import pytest
 
 from seminarlab.lab3 import texts
 from seminarlab.lab3.game import play, sentence, with_gaps, without_vowels
-from seminarlab.lab3.ngrams import LETTERS, WORDS, copied, plain, questions_curve, read, shannon_wrote
+from seminarlab.lab3.ngrams import LETTERS, WORDS, copied, plain, plain_prefix, questions_curve, read, shannon_wrote
 
 TOY = "the cat sat on the mat and the cat ate the rat " * 20
 
@@ -12,6 +12,14 @@ TOY = "the cat sat on the mat and the cat ate the rat " * 20
 def test_plain_keeps_letters_and_single_spaces():
     assert plain("‘Où est   ma chatte?’ said Alice—twice!") == "ou est ma chatte said alice twice"
     assert plain("Größe, Füße") == "größe füße"
+
+
+def test_plain_prefix_keeps_a_trailing_space():
+    assert plain_prefix("the ") == "the "
+    assert plain_prefix("the   ") == "the "
+    assert plain_prefix("the") == "the"
+    assert plain_prefix(" ") == " "
+    assert plain_prefix("") == ""
 
 
 def test_the_book_has_shannons_27_symbols():

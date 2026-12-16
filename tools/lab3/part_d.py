@@ -36,6 +36,20 @@ draw_machines("seen");
 md("""
 The straight line gets 80% of your mushrooms right. The bent line gets 87%. The memoriser gets every single one: 100%.
 
+### What all three did
+
+None of the machines knows the wood. What each would like is to make as few mistakes as possible on every mushroom in the wood, the ones nobody has picked yet included. Vapnik calls that share of mistakes the **risk**. Nobody can count it. The wood is not in your basket.
+
+What a machine can count is its mistakes on the 60 mushrooms it has. That is the **empirical risk**: the risk as far as experience goes. So each machine does the one thing open to it. Out of everything it is able to draw, it takes what does best on the 60.
+
+> "The principle is to approximate the function Q(z, α0) which minimizes risk (6) by the function Q(z, αℓ) which minimizes empirical risk (8). This principle is called the empirical risk minimization induction principle (ERM principle)."
+>
+> — Vapnik, *An Overview of Statistical Learning Theory*, section I-D
+
+Read the first function as the best line for the whole wood, and the second as the best line for your basket. (6) and (8) are the numbers of two formulas in the paper.
+
+It sounds like the only sensible thing to do, and nearly every learning machine does it, Lab 2's perceptron and Part C's network included. Vapnik's question is when it works. When is the best line for the basket also a good line for the wood? The rest of this notebook is that question.
+
 ## 2. Game: place your bet
 
 Tomorrow you pick new mushrooms in the same wood, and you will eat what the machine calls edible. Which machine do you take with you?
@@ -53,11 +67,15 @@ else:
     print(trust.verdict(my_bet))
 """),
 md("""
+*(Stop here until you have placed your bet above!)*
+
+---
+
 On 2,000 new mushrooms the order turns around. The memoriser, perfect yesterday, is now the worst of the three: 75%. The bent line is the best, with 83%.
 
 Look at the memoriser's map. It has small islands, most of them built around a single mushroom that broke the rule. That mushroom was an accident. The memoriser could not know that, so it learned the accident as if it were the wood. The straight line has the opposite trouble. It is too stiff to follow the real rule, and it makes the same mistakes on old and new mushrooms alike.
 
-So the score on the examples a machine learned from tells you little by itself. 100% was the worst machine.
+So the score on the examples a machine learned from tells you little by itself. The memoriser brought its empirical risk down to zero, and it was the worst machine.
 """),
 md("""
 ## 3. A wood with no rule
@@ -85,7 +103,7 @@ How much can a machine fit? There is a way to count it, and it is a game against
 
 You colour some dots, each one blue or orange, any way you like. The straight line then tries to put all the blue on one side and all the orange on the other. You win if you find a colouring it cannot do.
 
-Start with 3 dots. Then try 4.
+Start with 3 dots (ignore `dot_4` while using 3 dots). Then try 4.
 """),
 form(f"""
 #@title Colour the dots {{ run: "auto" }}
@@ -107,7 +125,7 @@ That number, 3, is how much a straight line can fit: the most dots it can colour
 
 > "The VC-dimension of a set of indicator functions Q(z, α), α ∈ Λ, is the maximum number h of vectors z1, ···, zh which can be separated in all 2^h possible ways using functions of this set (*shattered* by this set of functions)."
 >
-> — Vapnik, *An Overview of Statistical Learning Theory*, section III-B
+> — section III-B
 
 Read "set of indicator functions" as "all the lines this machine could draw", and "vectors" as "dots".
 

@@ -1,4 +1,4 @@
-from tools.nb import colab, md
+from tools.nb import colab, md, raw
 
 TITLE = "Lab 3 — Learning from data"
 
@@ -56,7 +56,9 @@ Click any available part to open it in Colab. It helps to work through them in o
 
 ## The thread
 
-All five parts circle around one problem: a system has a sample of data and tries to learn something about the world that produced it.
+![A short history of AI]({raw("labs/lab1/img/timeline.png")})
+
+The green lane. All five parts circle around one problem: a system has a sample of data and tries to learn something about the world that produced it.
 
 - **Part A** introduces the idea of a **distribution**, capturing which outcomes are common and which are rare.
 - **Part B** tests how far simple frequency counting can go. Shannon's model generates surprisingly plausible English from counts alone, right up until it starts memorising the book.

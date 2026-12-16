@@ -101,9 +101,10 @@ form("""
 #@title What comes after...? { run: "auto" }
 after = "th"  #@param {type:"string"}
 
+from seminarlab.lab3.ngrams import plain_prefix
 from seminarlab.lab3.textplots import draw_next, film_writing, draw_questions
 
-draw_next(read(texts.alice(), len(plain(after))), after);
+draw_next(read(texts.alice(), len(plain_prefix(after))), after);
 """),
 md("""
 After `th`, the model strongly favours `e`. Try typing `q` or `alic`, and then compare those with `e` or `s`, where the probability spreads across many options. In some contexts one bar dominates the chart; in others, dozens of letters remain plausible. Keep that contrast in mind for Section 6.
@@ -183,7 +184,7 @@ Shannon also flipped the experiment around: if a simple statistical table can pr
 
 Both you and the model see the opening of a sentence and guess the next letter; the true letter is revealed after each guess, for 20 rounds. Type a single letter and press Enter (or just press Enter to guess a space).
 
-None of the five sentences come from *Alice*. Choose a **sentence_number** and set how far back the model is allowed to look.
+None of the five sentences come from *Alice*. Choose a **sentence_number** and set how far back the model is allowed to look, then click the **Play** button (or press **Shift+Enter**) to start the game.
 """),
 form("""
 #@title Guess the next letter

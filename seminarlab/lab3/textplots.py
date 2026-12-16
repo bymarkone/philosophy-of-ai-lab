@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 
 from seminarlab.lab2.film import to_film
 from seminarlab.lab2.perceptronplots import CLASS, GREY, INK
-from seminarlab.lab3.ngrams import LETTERS, Machine, plain, questions_curve
+from seminarlab.lab3.ngrams import LETTERS, Machine, plain, plain_prefix, questions_curve
 
 BAR, PICK = CLASS
 SPACE = "␣"      # how a space is shown under a bar
@@ -48,7 +48,8 @@ def draw_next(machine: Machine, written: str) -> plt.Figure:
     """Bars for what may come next after the text `written`: the taller the
     bar, the more often that piece followed in the text the machine read."""
     fig, ax = plt.subplots(figsize=(8.5, 2.6))
-    _expect(ax, machine, machine.split(written))
+    pieces = tuple(plain_prefix(written)) if machine.unit == LETTERS else machine.split(written)
+    _expect(ax, machine, pieces)
     return fig
 
 

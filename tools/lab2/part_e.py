@@ -127,6 +127,14 @@ You can do the swap without any training at all, because your representation of 
 
 **Try this.** Add one swapped pair to the training set and retrain. Does it now get the other three? Then add two.
 """),
+code("""
+add = 1                                                     # try 1, then 2
+Xp2, yp2 = images_to_matrix(train_pairs + test_pairs[:add])
+Xs2, ys2 = images_to_matrix(test_pairs[add:])
+run2 = train_net(new_network(Xp2.shape[1], 4, seed=0, scale=0.3), Xp2, yp2, epochs=3000, rate=1.0)
+net2 = run2.snapshots[-1][1]
+print("on the remaining swapped pairs:", int(((net2.predict(Xs2)[:, 0] > 0.5) == ys2).sum()), "of", len(ys2))
+"""),
 md("""
 ## For the room
 

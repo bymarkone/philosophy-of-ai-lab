@@ -71,6 +71,7 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 - [x] T3.4.7 Vapnik quotes checked against the PDF pages (sections III-B, V-E, VI)
 - [x] T3.4.8 Tests: the wood, the three machines, the coin, the gap, the dot count, the bet
 - [x] T3.4.9 Linked from the index notebook and the README
+- [x] T3.4.11 The ERM principle explained in section 1: risk (the whole wood), empirical risk (the basket), and Vapnik's statement of the principle (section I-D, checked against the PDF page)
 - [ ] T3.4.10 Check the menus on Colab itself
 
 ## E3.5 — Part E: What can data never tell it? (Pearl)

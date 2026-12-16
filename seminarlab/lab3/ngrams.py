@@ -34,6 +34,15 @@ def plain(text: str) -> str:
     return " ".join("".join(kept).split())
 
 
+def plain_prefix(text: str) -> str:
+    """Like `plain`, but keeps one trailing space when `text` ends with a space,
+    so asking what comes after 'the ' looks for what starts a word after 'the'."""
+    cleaned = plain(text)
+    if text.endswith(" "):
+        return (cleaned + " ") if cleaned else " "
+    return cleaned
+
+
 def pieces_of(text: str, unit: str = LETTERS) -> tuple[str, ...]:
     """The text as a row of pieces: its letters (with spaces), or its words."""
     if unit not in (LETTERS, WORDS):
