@@ -98,6 +98,17 @@ for hospital in (causes.NORTH, causes.SOUTH):
 md("""
 In the North the coin changes nothing: 50% against 70%, as in the records. The doctors there were already giving the drug like a coin. In the South the numbers turn around: 65% recover with the drug, 55% without.
 
+Why 65%, when the records said 50%? No patient responds to the drug any differently. In the South, 90% of the mild cases recover with it and 40% of the severe ones, before the coin and after. What the coin changed is who is in the group that gets it.
+
+| The South hospital | Who got the drug | Recovered with the drug |
+|---|---|---|
+| The records: the doctors choose | 20% mild, 80% severe | 0.2 × 90% + 0.8 × 40% = **50%** |
+| The experiment: a coin chooses | 50% mild, 50% severe | 0.5 × 90% + 0.5 × 40% = **65%** |
+
+The doctors had filled the drug group with severe cases, who recover less often whatever they are given. The coin fills it with the hospital's ordinary mix. The group without the drug moves the other way, from 70% to 55%, for the same reason.
+
+Notice also whom the coin was tossed for: the next patients, not the ones already in the records. Nothing is done to the past. Doing is a question about patients like these, arriving in the same proportions, when we choose the treatment ourselves.
+
 That is the difference between **seeing** and **doing**. The records answer: *of the patients who got the drug, how many recovered?* The doctor asked: *if I give this patient the drug, will she recover?* The two sound alike. They are different questions, and only the first is in the data.
 
 ### Doing without the coin
@@ -108,7 +119,7 @@ Pearl writes the two questions differently. Seeing is `P(recovers | drug)`: amon
 >
 > — Pearl, *The Seven Tools of Causal Inference*, section "The Three-Level Causal Hierarchy"
 
-The coin is one way to get a `do`. The diagram offers another, with no experiment at all. It says the trouble comes down one road, the one through the illness. So close that road by hand: compare the mild only with the mild and the severe only with the severe, and then put the two back together in the mix the whole hospital has. For that the illness has to be in the records. Suppose the South wrote it down after all.
+The coin is one way to get a `do`. The diagram offers another, with no experiment at all, from the records that are already there. It is the arithmetic of the table above, done on purpose. It says the trouble comes down one road, the one through the illness. So close that road by hand: compare the mild only with the mild and the severe only with the severe, and then put the two back together in the mix the whole hospital has. For that the illness has to be in the records. Suppose the South wrote it down after all.
 """),
 code("""
 records = causes.SOUTH.with_illness()                    # the South's records, with the illness written in
@@ -122,7 +133,7 @@ print(f"P(recovers | do(drug))    = {with_drug:.0%}")
 print(f"P(recovers | do(no drug)) = {without:.0%}")
 """),
 md("""
-65% and 55%. That is what the coin found, and nobody tossed a coin. The records alone said 50% and 70%. The same records, read with the diagram, say what the drug does.
+65% and 55%. That is what the coin found, and nobody tossed a coin. It takes two things on trust that the data cannot check: that the diagram is right, and that the next mild and severe patients will respond as the old ones did. The records alone said 50% and 70%. The same records, read with the diagram, say what the drug does.
 
 This is the simplest case of what Pearl calls the do-calculus: rules that turn a question about doing into a sum over things seen, when the diagram allows it. It does not always allow it. And it is only as good as the diagram. Leave out a box that matters, or forget to record it, and the sum comes out wrong with nothing to warn you. The coin needs no diagram.
 

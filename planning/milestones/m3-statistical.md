@@ -91,6 +91,7 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 - [x] T3.5.13 The diagram comes first with two boxes (what the records suggest) and is updated when the illness is brought in
 - [x] T3.5.14 Doing without the coin: the do notation and the adjustment by hand in one cell (65% and 55% from the South's records with the illness written in); a third line on the dial (`Hospital.adjusted`)
 - [x] T3.5.15 Section 3, Imagining: four kinds of patient with two futures each, a slider for how many the drug harms; the experiment stays the same while the answer for one patient runs from 0% to 100% (`causes.fates`, `draw_fates`)
+- [x] T3.5.16 Why the South is 65% under the coin: a small table of who got the drug, and a sentence that doing concerns the next patients, not the past
 - [ ] T3.5.11 Check the menus and sliders on Colab itself
 - Not built: the plan's "break the machine (find the dot)" on pictures. A dot planted on the 9s did not fool the network on 4 against 9 (it flipped 2 to 5% of 4s), and Lab 2 Part E already has the dot; section 4 refers back to it.
 
