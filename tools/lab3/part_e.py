@@ -23,7 +23,7 @@ Each figure below is one patient in a hundred. Green means recovered.
 """),
 code("""
 from seminarlab.lab3 import causes
-from seminarlab.lab3.causeplots import draw_hospital, draw_records, draw_dial, draw_mystery
+from seminarlab.lab3.causeplots import draw_hospital, draw_records, draw_first_diagram, draw_diagrams, draw_dial, draw_mystery
 
 draw_hospital();
 """),
@@ -32,6 +32,12 @@ A machine learns from these records, the way the machines of Part D did. What it
 
 And it passes Part D's test. Next year's patients come to the same hospital, the same doctors treat them, and the machine's numbers hold: those who get the drug recover half of the time, the others seven times in ten. As a prediction it is right.
 
+Here is the picture of the world those two numbers suggest. Pearl's tool for saying how a world works is a drawing like this one. Every box is something that differs from patient to patient. An arrow from one box to another says: change the first, and the second changes with it. The records hold two things, so there are two boxes, and it is hard not to draw the arrow.
+"""),
+code("""
+draw_first_diagram();
+"""),
+md("""
 Now a different question. A new patient arrives and you are her doctor. **Should she get the drug?**
 """),
 form(f"""
@@ -54,6 +60,20 @@ There were two hospitals all along, the North and the South. Their records are t
 - **In the South** the doctors gave the drug mostly to the severe cases, as a careful doctor would. Compare like with like again: among the mild, more recover with the drug. Among the severe, also more. The drug helps. It only looks bad because the people who got it were the ones in most danger.
 
 So the right answer was the last one. The records cannot say. Two worlds, one where the drug harms and one where it helps, wrote exactly the same records. More patients would not have helped: ten times as many would give the same two numbers.
+
+### The diagram, with the illness put in
+
+The diagram before your decision had two boxes, because the records had two columns. The illness was missing from it, as it was missing from the records. Put it in and the one diagram becomes two different ones.
+"""),
+code("""
+draw_diagrams();
+"""),
+md("""
+Both hospitals get a new arrow from the illness to recovery: the severe cases recover less often, drug or no drug. Both keep the arrow from the drug to recovery. In the North it is the arrow you drew at the start, and it harms. In the South it points the same way and does the opposite: it helps.
+
+The South has one arrow more, from the illness to the drug. That is the doctors choosing whom to treat. It opens a second road from the drug to recovery, a road that runs backwards through the illness: patients who got the drug were more often severely ill, and the severely ill recover less often. The records add up both roads and cannot say how much came down each.
+
+Notice also the dashed box. How ill a patient was is not in the records. A diagram can hold things the data left out, and that is the point of it: the diagram is what you know about the world besides the data.
 """),
 md("""
 ## 2. Doing
@@ -61,6 +81,14 @@ md("""
 There is a way to tell the two hospitals apart, and it is not to look harder. It is to do something.
 
 Take the decision away from the doctors. For the next patients a coin decides who gets the drug. Now the severe cases are spread evenly over both groups, and whatever difference shows up is the drug's own doing.
+
+In the diagram, doing is an eraser. Whoever sets the drug by a coin has cut every arrow that used to point into the drug. Only the arrows out of it are left.
+"""),
+code("""
+draw_diagrams(by_coin=True);
+"""),
+md("""
+After the cut the two diagrams have the same shape. The road through the illness is closed, and the only way from the drug to recovery is the drug's own arrow. Here is what comes down it.
 """),
 code("""
 draw_records(severity=True, by_coin=True);
@@ -73,7 +101,7 @@ In the North the coin changes nothing: 50% against 70%, as in the records. The d
 
 That is the difference between **seeing** and **doing**. The records answer: *of the patients who got the drug, how many recovered?* The doctor asked: *if I give this patient the drug, will she recover?* The two sound alike. They are different questions, and only the first is in the data.
 
-How far apart can they be? Below is the South hospital with a dial for its doctors. In the middle they give the drug to half of everybody. To the right they lean towards the severe cases, to the left towards the mild ones. The drug stays the same drug.
+How far apart can they be? Below is the South hospital with a dial for its doctors. In the middle they give the drug to half of everybody. To the right they lean towards the severe cases, to the left towards the mild ones. In the diagram, the dial is the arrow from the illness to the drug: how strong it is, and which way it pushes. The drug stays the same drug.
 """),
 form("""
 #@title The doctors' habit { run: "auto" }
@@ -146,7 +174,7 @@ The third level is out of reach even for the experiment. The coin told us what t
 
 > "No counterfactual question involving retrospection can be answered from purely interventional information, as with that acquired from controlled experiments; we cannot re-run an experiment on human subjects who were treated with a drug and see how they might behave had they not been given the drug."
 
-What gets you up the ladder, for Pearl, is not more data. It is a model of how the world works: in our case the knowledge that severity affects both who gets the drug and who recovers. With that model, and severity written into the records, the South hospital's own records give the right answer. You saw it in section 1, when you compared like with like. The model came from you. It was not in the data.
+What gets you up the ladder, for Pearl, is not more data. It is a model of how the world works, and the diagrams of section 1 are such models: in our case the knowledge that the illness acts both on who gets the drug and on who recovers. With that diagram, and the illness written into the records, the South hospital's own records give the right answer. You saw it in section 1, when you compared like with like. The model came from you. It was not in the data.
 """),
 md("""
 ## For the room

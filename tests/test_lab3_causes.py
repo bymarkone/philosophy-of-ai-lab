@@ -54,3 +54,13 @@ def test_the_game_has_every_kind_of_surprise():
 def test_a_hospital_refuses_shares_that_make_no_sense():
     with pytest.raises(ValueError):
         causes.Hospital("nowhere", 1.5, (0.5, 0.5), ((0.5, 0.5), (0.5, 0.5)))
+
+
+def test_the_two_hospitals_differ_by_one_arrow_and_the_coin_cuts_it():
+    from seminarlab.lab3.causes import COIN, DRUG, ILLNESS, RECOVERY
+
+    assert set(causes.arrows(NORTH)) == {(ILLNESS, RECOVERY), (DRUG, RECOVERY)}
+    assert set(causes.arrows(SOUTH)) == {(ILLNESS, RECOVERY), (ILLNESS, DRUG), (DRUG, RECOVERY)}
+    for hospital in (NORTH, SOUTH):
+        assert set(causes.arrows(hospital, by_coin=True)) == {(ILLNESS, RECOVERY), (COIN, DRUG), (DRUG, RECOVERY)}
+    assert (DRUG, RECOVERY) not in causes.arrows(causes.mystery(2))     # a drug that does nothing has no arrow

@@ -87,6 +87,8 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 - [x] T3.5.8 Pearl quotes checked against the page image (CACM version, section "The Three-Level Causal Hierarchy" and its footnote b)
 - [x] T3.5.9 Tests: the same records, the experiment, the dial, the game
 - [x] T3.5.10 Linked from the index notebook and the README
+- [x] T3.5.12 Causal diagrams of the two hospitals: the South has one arrow more, from the illness to the drug; with a coin that arrow is cut (`causes.arrows`, `causeplots.draw_diagrams`)
+- [x] T3.5.13 The diagram comes first with two boxes (what the records suggest) and is updated when the illness is brought in
 - [ ] T3.5.11 Check the menus and sliders on Colab itself
 - Not built: the plan's "break the machine (find the dot)" on pictures. A dot planted on the 9s did not fool the network on 4 against 9 (it flipped 2 to 5% of 4s), and Lab 2 Part E already has the dot; section 4 refers back to it.
 

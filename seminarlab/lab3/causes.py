@@ -127,3 +127,24 @@ def verdict(number: int, guess: str) -> str:
         raise ValueError(f"You can guess: {', '.join(ANSWERS)}.")
     truth = mystery(number).truth()
     return f"You said {guess}. " + ("You were right." if guess == truth else f"The experiment says {truth}.")
+
+
+# --- the causal diagram of a hospital ---------------------------------------------------------
+
+ILLNESS, DRUG, RECOVERY, COIN = "how ill she is", "the drug", "she recovers", "a coin"
+
+
+def arrows(hospital: Hospital, by_coin: bool = False) -> tuple[tuple[str, str], ...]:
+    """What acts on what in this hospital, read off its shares. An arrow from
+    A to B says: change A and B changes with it. With `by_coin`, the coin
+    decides who gets the drug, and the illness no longer does."""
+    drawn = []
+    if any(abs(hospital.recovers[0][drug] - hospital.recovers[1][drug]) >= SMALL for drug in (0, 1)):
+        drawn.append((ILLNESS, RECOVERY))
+    if by_coin:
+        drawn.append((COIN, DRUG))
+    elif abs(hospital.gives[0] - hospital.gives[1]) >= SMALL:
+        drawn.append((ILLNESS, DRUG))
+    if any(abs(hospital.recovers[severe][1] - hospital.recovers[severe][0]) >= SMALL for severe in (0, 1)):
+        drawn.append((DRUG, RECOVERY))
+    return tuple(drawn)
