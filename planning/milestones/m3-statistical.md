@@ -53,7 +53,8 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 - [x] T3.3.9 Section 2: the digit as a chain of conditional chances, pixel by pixel; the full table needs 2^64 - 1 numbers; made-up digits that turn into copies (`pixelchain.py`)
 - [x] T3.3.10 One line of the chain drawn on a picture: the pixel asked about, the pixels it is given, and how many pictures still agree (`chainplots.py`)
 - [x] T3.3.11 The whole table for a picture shrunk to 3 by 3: all 512 possible pictures with the count of ours under each, as a static picture (`chainplots.py`)
-- [x] T3.3.12 Static table of how many lines the full table has for other pictures: 2 by 2 to 9 by 9, black and white, 8 colours, full colour
+- [x] T3.3.12 The numbers the full table needs for other pictures, printed from the code: 3 by 3 to 64 by 64, black and white, 17 greys, full colour (`pixelchain.numbers_for_other_pictures`)
+- [x] T3.3.13 The first lines of the table as a static cell, named as the model of a black-and-white 3, with a picture of the 3s in grey and in black and white
 
 ## E3.4 — Part D: Can we trust what it learned? (Vapnik)
 Why: a perfect score on the examples says nothing by itself.

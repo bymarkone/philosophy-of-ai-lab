@@ -160,3 +160,16 @@ def test_one_line_of_the_chain_is_counted_from_the_pictures_that_agree():
         pixelchain.line_for(3, pixel=65, which=1)
     with pytest.raises(ValueError):
         pixelchain.line_for(3, pixel=1, which=0)
+
+
+def test_numbers_for_other_pictures_are_counted_not_guessed():
+    from seminarlab.lab3 import pixelchain
+
+    assert pixelchain.digits_in(999) == 3 and pixelchain.digits_in(1000) == 4
+    assert pixelchain.digits_in(10 ** 4999) == 5000                     # too long for Python to write out
+    assert pixelchain.in_words(511) == "511"
+    assert pixelchain.in_words(2 ** 64 - 1) == "18,446,744,073,709,551,615"
+    assert pixelchain.in_words(pixelchain.numbers_needed(9, pixelchain.FULL_COLOUR)) == "a number with 66 digits"
+    rows = pixelchain.numbers_for_other_pictures()
+    assert len(rows) == len(pixelchain.OTHER_PICTURES) + 1              # a heading, then one row each
+    assert "511" in rows[1] and "29,593 digits" in rows[-1]

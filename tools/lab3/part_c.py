@@ -23,7 +23,7 @@ Handwritten digits. 1,797 small pictures, written by 43 people. The task is the 
 """),
 code("""
 from seminarlab.lab3 import cultures, measures
-from seminarlab.lab3.chainplots import draw_chain_line, draw_whole_table
+from seminarlab.lab3.chainplots import draw_black_and_white, draw_chain_line, draw_whole_table
 from seminarlab.lab3.digitplots import draw_examples, draw_made_up, draw_line_up, draw_map, draw_both_maps, draw_hidden, draw_race
 
 draw_examples();
@@ -66,19 +66,24 @@ From pixel 11 to pixel 64 it stays that way. The line asks what other 3s do in t
 
 Try another **picture**. Some keep company for longer, but half of the 3s are alone by pixel 29 and all but two by pixel 56. The two are pictures 17 and 127. In black and white they are the same picture, so each has the other to the last pixel.
 
-That was one line. Here are the first lines of the table written out, all of them, for the first three pixels.
-"""),
-form("""
-#@title The table, line by line { run: "auto" }
-digit = 3  #@param {type:"slider", min:0, max:9, step:1}
+That was one line. The whole table, every line of it, **is** the model of a black-and-white 3. There is nothing else in it: no stroke, no curve, no idea of what a 3 is. Only counts. Fill in every line and you have the distribution of 3s itself. You could ask it how likely any picture is, and you could draw new 3s from it.
 
+These are the pictures it is a model of.
+"""),
+code("""
+draw_black_and_white(digit=3);
+"""),
+md("""
+And here is how the table starts: every line for the first three pixels, with the count behind it. Under it, how many lines each later pixel needs.
+"""),
+code("""
 from seminarlab.lab3 import pixelchain
 
-print(f"We have {len(pixelchain.black_and_white(digit))} pictures of a {digit}.")
+print(f"We have {len(pixelchain.black_and_white(3))} pictures of a 3.")
 print()
-print("\\n".join(pixelchain.first_lines(digit, pixels=3)))
+print("\\n".join(pixelchain.first_lines(3, pixels=3)))
 print()
-print("\\n".join(pixelchain.how_far_counting_gets(digit)))
+print("\\n".join(pixelchain.how_far_counting_gets(3)))
 """),
 md("""
 Three pixels in, and four of the seven lines are already empty. The corner of a picture is white in every 3 we have, so nothing can be counted for the case that it is black.
@@ -89,12 +94,17 @@ So how many numbers does the whole table hold? One for pixel 1, two for pixel 2,
 """),
 code("""
 print(f"1 + 2 + 4 + ... + 2**63 = {pixelchain.numbers_needed():,} numbers, for one digit")
-
-grey = pixelchain.numbers_needed(shades=17)       # the real pictures have 17 shades of grey, not 2
-print(f"With 17 shades of grey:   a number with {len(str(grey))} digits")
 """),
 md("""
-Eighteen billion billion numbers, to be filled in from 183 pictures. And that is for pictures the size of a thumbnail, in black and white. Shannon stopped at two letters back because "the labor involved becomes enormous". Here it is not labour that runs out. There will never be that many pictures.
+Eighteen billion billion numbers, to be filled in from 183 pictures. Shannon stopped at two letters back because "the labor involved becomes enormous". Here it is not labour that runs out. There will never be that many pictures.
+
+And that is for pictures the size of a thumbnail, in black and white. Here is the same count for other pictures. "Full colour" is what a screen shows: 16.7 million colours for every pixel.
+"""),
+code("""
+print("\\n".join(pixelchain.numbers_for_other_pictures()))
+"""),
+md("""
+Only the first row is a number you could do anything with. For comparison: the atoms in the visible universe are usually put at about 10 to the power 80, a number with 81 digits. A picture of 9 by 9 pixels in full colour is smaller than an app icon, and its table would need a number with 586 digits. A photograph from a phone has millions of pixels.
 
 ### A table small enough to see
 
@@ -111,20 +121,6 @@ This is everything there is to know about a 3 of nine pixels, and it is a sheet 
 Two things to take from it. A picture of nine pixels is too small to read: you would not know these were 3s. And even this table is mostly empty.
 
 Now go back up. One more pixel, and the sheet is twice as large. The real pictures have 64 pixels, not 9. That is this sheet doubled 55 times: 36 million billion sheets like this one, for a picture that is still only black and white.
-
-Colour makes it worse, and faster. Here is the number of lines in the full table for a few kinds of picture. "8 colours" means red, green and blue each switched on or off. "Full colour" is what a screen shows: 16.7 million colours for every pixel.
-
-| Picture | Each pixel can be | Lines in the full table |
-|---|---|---|
-| 3 by 3 | black or white | 512 (the sheet above) |
-| 2 by 2 | one of 8 colours | 4,096 |
-| 3 by 3 | one of 8 colours | 134 million |
-| 8 by 8 (our digits) | black or white | 18 billion billion |
-| 9 by 9 | black or white | 2.4 million billion billion |
-| 3 by 3 | full colour | a number with 66 digits |
-| 9 by 9 | full colour | a number with 586 digits |
-
-Only the first two rows could be drawn on a screen. A photograph from a phone has millions of pixels in full colour.
 
 You can still run the table as far as it goes. The machine below draws a new 3, pixel by pixel. **look_back** is how many of the pixels before it each pixel may depend on. At 0 every pixel is drawn by itself, which needs only 64 numbers. At 63 it is the full chain.
 """),

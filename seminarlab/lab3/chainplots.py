@@ -106,3 +106,23 @@ def draw_whole_table(digit: int = 3) -> plt.Figure:
                  fontsize=10, color=INK, loc="left", linespacing=1.5)
     fig.tight_layout()
     return fig
+
+
+def draw_black_and_white(digit: int = 3, each: int = 10) -> plt.Figure:
+    """The pictures the table is about. On top a few pictures of the digit as
+    they come, in shades of grey. Under each, the same picture with every
+    pixel made black or white."""
+    grey = pixelchain.digits.of(digit)[:each]
+    plain = pixelchain.black_and_white(digit)[:each].reshape(-1, 8, 8)
+    fig, axes = plt.subplots(2, each, figsize=(0.92 * each, 2.5))
+    for row, pictures in zip(axes, (grey, plain)):
+        for ax, picture in zip(row, pictures):
+            ax.imshow(picture, cmap="Greys", vmin=0, vmax=1, interpolation="nearest")
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for side in ax.spines.values():
+                side.set_color("0.85")
+    fig.suptitle(f"Top: {each} of our {digit}s as they come. Bottom: the same pictures, every pixel black or white. "
+                 f"The table is about the bottom row.", fontsize=10, color=INK, x=0.02, ha="left", y=0.99)
+    fig.subplots_adjust(left=0.02, right=0.98, bottom=0.03, top=0.86, wspace=0.1, hspace=0.1)
+    return fig

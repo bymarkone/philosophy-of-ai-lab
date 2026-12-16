@@ -5,6 +5,7 @@ top to bottom, and each one is either black or white."""
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -149,3 +150,43 @@ def whole_table(digit: int) -> np.ndarray:
     small = shrink(digits.of(digit)).reshape(-1, cells)
     codes = small @ (1 << np.arange(cells - 1, -1, -1))
     return np.bincount(codes, minlength=2 ** cells)
+
+
+# --- how many numbers the full table holds, for other kinds of picture ----------------------
+
+FULL_COLOUR = 256 ** 3       # red, green and blue, 256 strengths each: what a screen shows
+WRITTEN_OUT_UP_TO = 27       # a number with more digits than this is described, not written out
+
+# what the picture is, what a pixel can be, how many pixels, how many values a pixel can take
+OTHER_PICTURES = (
+    ("3 by 3", "black or white", 9, 2),
+    ("8 by 8, our digits", "black or white", 64, 2),
+    ("8 by 8, our digits", "17 shades of grey", 64, SHADES_OF_GREY),
+    ("9 by 9", "black or white", 81, 2),
+    ("64 by 64", "black or white", 64 * 64, 2),
+    ("3 by 3", "full colour", 9, FULL_COLOUR),
+    ("9 by 9", "full colour", 81, FULL_COLOUR),
+    ("64 by 64", "full colour", 64 * 64, FULL_COLOUR),
+)
+
+
+def digits_in(number: int) -> int:
+    """How many digits it takes to write the number down."""
+    if number < 1:
+        raise ValueError("Only numbers from 1 up.")
+    guess = int(number.bit_length() * math.log10(2))        # one too few, or right
+    return guess + 1 if number >= 10 ** guess else guess
+
+
+def in_words(number: int) -> str:
+    """The number written out, or how long it is if it is too long to read."""
+    long = digits_in(number)
+    return f"{number:,}" if long <= WRITTEN_OUT_UP_TO else f"a number with {long:,} digits"
+
+
+def numbers_for_other_pictures() -> list[str]:
+    """The size of the full table for a few kinds of picture, as lines to print."""
+    lines = [f"{'picture':<22}{'each pixel is':<22}numbers in the full table"]
+    lines += [f"{picture:<22}{pixel_is:<22}{in_words(numbers_needed(pixels, shades))}"
+              for picture, pixel_is, pixels, shades in OTHER_PICTURES]
+    return lines
