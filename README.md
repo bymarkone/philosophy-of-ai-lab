@@ -34,8 +34,9 @@ Each lab is a few short notebooks. Open them in Google Colab, press run, read, c
 | A | What is out there? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/01-what-is-out-there.ipynb) |
 | B | What comes next? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/02-what-comes-next.ipynb) |
 | C | Who decides what matters? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/03-who-decides-what-matters.ipynb) |
+| D | Can we trust what it learned? | [Colab](https://colab.research.google.com/github/bymarkone/philosophy-of-ai-lab/blob/main/labs/lab3/04-can-we-trust-it.ipynb) |
 
-Parts D and E of Lab 3 are still to come. Labs 4 and 5 follow, one per session.
+Part E of Lab 3 is still to come. Labs 4 and 5 follow, one per session.
 
 ## Running locally
 

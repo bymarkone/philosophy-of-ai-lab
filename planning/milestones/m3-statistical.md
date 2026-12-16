@@ -61,8 +61,17 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 
 ## E3.4 — Part D: Can we trust what it learned? (Vapnik)
 Why: a perfect score on the examples says nothing by itself.
-- Game: place your bet on three machines, stiff to very flexible, before the new pictures are shown.
-- The memoriser; shuffled labels; the 3-points-against-4 game (Lab 2's XOR as capacity).
+Status: IN REVIEW (built and checked locally; waiting for the instructor's read and a run on Colab).
+- [x] T3.4.1 A made-up wood: mushrooms as cap width and stem height, a hidden rule, one in eight breaks it; three machines, straight line, bent line, memoriser (`trust.py`)
+- [x] T3.4.2 Game: place your bet on one of the three before the new mushrooms are shown; the memoriser, perfect on its own mushrooms, is the worst
+- [x] T3.4.3 A wood with no rule (a coin decides): the memoriser still scores 100% on what it saw
+- [x] T3.4.4 Game: three dots against four. The straight line does all 8 colourings of 3 dots and 14 of 16 of 4 dots (Lab 2's XOR); the VC dimension
+- [x] T3.4.5 Capacity against examples: the gap between seen and new closes for the two lines and never for the memoriser
+- [x] T3.4.6 Pictures: the three machines' maps with mushrooms, the gap, the dot game (`trustplots.py`)
+- [x] T3.4.7 Vapnik quotes checked against the PDF pages (sections III-B, V-E, VI)
+- [x] T3.4.8 Tests: the wood, the three machines, the coin, the gap, the dot count, the bet
+- [x] T3.4.9 Linked from the index notebook and the README
+- [ ] T3.4.10 Check the menus on Colab itself
 
 ## E3.5 — Part E: What can data never tell it? (Pearl)
 Why: seeing is not doing.

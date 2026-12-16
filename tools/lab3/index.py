@@ -13,8 +13,9 @@ PARTS = (
     ("C", "Who decides what matters?", "03-who-decides-what-matters.ipynb",
      "Breiman, 2001. Handwritten digits classified in two ways: first using features you choose yourself for a simple model, "
      "then feeding raw pixels straight into Lab 2's neural network, which gets higher accuracy without being able to explain its rules."),
-    ("D", "Can we trust what it learned?", None,
-     "Vapnik, 1999. What happens when a model scores perfectly on its training images, and what that tells you about new ones."),
+    ("D", "Can we trust what it learned?", "04-can-we-trust-it.ipynb",
+     "Vapnik, 1999. Three machines learn to tell poisonous mushrooms from edible ones, and you bet on one before the new mushrooms arrive. "
+     "The machine that scores perfectly on its own examples turns out the worst, and a game with three dots against four shows how to count what a machine is able to fit."),
     ("E", "What can data never tell it?", None,
      "Pearl, 2019. Two different worlds that produce identical data, and the gap between observing something and intervening on it."),
 )
@@ -72,5 +73,5 @@ All five parts circle around one problem: a system has a sample of data and trie
 
 All quotes in the notebooks are taken verbatim from these papers.
 
-The texts used in Part B are *Alice's Adventures in Wonderland* by Lewis Carroll and *Die Verwandlung* by Franz Kafka (both public domain, via Project Gutenberg). The handwritten digits in Part C come from scikit-learn.
+The texts used in Part B are *Alice's Adventures in Wonderland* by Lewis Carroll and *Die Verwandlung* by Franz Kafka (both public domain, via Project Gutenberg). The handwritten digits in Part C come from scikit-learn. The mushrooms in Part D are made up.
 """)]
