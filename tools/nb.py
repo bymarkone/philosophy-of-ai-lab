@@ -43,6 +43,14 @@ def code(text):
     return new_code_cell(text.strip("\n"))
 
 
+def form(text):
+    """A code cell that Colab shows as a form: its `#@param` lines become sliders
+    and menus, and the code is folded away. Elsewhere it is an ordinary cell."""
+    cell = code(text)
+    cell.metadata["cellView"] = "form"
+    return cell
+
+
 def setup():
     return code(SETUP)
 

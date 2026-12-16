@@ -9,6 +9,7 @@ dependencies = [
   "numpy>=1.26",
   "matplotlib>=3.8",
   "chess>=1.10",
+  "scikit-learn>=1.4",
 ]
 
 [project.optional-dependencies]
@@ -26,6 +27,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["seminarlab*"]
+
+[tool.setuptools.package-data]
+seminarlab = ["lab3/texts/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,17 @@
+"""Build the Lab 3 notebooks. Run from the repo root: .venv/bin/python -m tools.build_lab3"""
+
+from pathlib import Path
+
+from tools.lab3 import part_a
+from tools.nb import write
+
+OUT = Path(__file__).resolve().parents[1] / "labs" / "lab3"
+
+NOTEBOOKS = {
+    "01-what-is-out-there.ipynb": part_a.cells,
+}
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, build in NOTEBOOKS.items():
+        write(build(), OUT / name)

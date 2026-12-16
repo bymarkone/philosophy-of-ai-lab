@@ -31,7 +31,8 @@ seminar-laboratory/
 
 - **Colab from GitHub.** Each notebook starts with one cell that installs the package from the GitHub repo. Nothing else to set up. The instructor can also run locally with the `.venv`.
 - **Package plus notebooks.** Boring code (board rules, move generation, drawing) lives in `seminarlab` so the notebooks stay short. The code that carries the lesson (minimax, the Turing machine table, the perceptron update rule later) is written in the notebook itself, in full, so students read it.
-- **numpy and matplotlib only** for labs 1 to 3, plus python-chess for chess rules in lab 1. PyTorch only in lab 4. scikit-learn allowed in lab 3.
+- **numpy and matplotlib only** for labs 1 and 2, plus python-chess for chess rules in lab 1. Lab 3 adds scikit-learn, for its handwritten digits. PyTorch only in lab 4.
+- **Sliders from lab 3 on.** A cell built with `form()` carries Colab `#@param` lines: on Colab they become sliders and menus and the cell re-runs when one moves. Anywhere else the same cell is plain Python, so the execution check still covers it.
 - **Notebooks are generated.** The source of each notebook is a Python file under `tools/lab1/` with the markdown and code cells in order. Editing JSON by hand is error-prone and diffs badly; editing a Python file is not. Rebuild with `python -m tools.build_lab1` and commit both.
 - **Tests on the package, execution check on the notebooks.** pytest covers the game rules, the search, the planner and the machines. A script executes every notebook top to bottom before a commit.
 - **Language.** Notebook prose is direct and plain. Short sentences. No jargon without a one-line explanation. Quotes from the papers are verbatim, with the section they come from.

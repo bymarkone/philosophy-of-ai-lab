@@ -21,6 +21,16 @@
 - No ipywidgets sliders: "change these numbers and run" plus films with a step button, as in Lab 1.
 - Lab 1 Part E was reworked on 01.11.2026: addition (tally marks, then decimal by counting on fingers) replaced the a^n b^n checker and the binary increment, which students found hard to follow.
 
+## Decisions taken with the instructor (16.12.2026), Lab 3
+
+- The lab is "Learning from data": the statistical frame, with Lab 2's network running through it. The papers' points matter, but they come at the end of each part, not as the frame.
+- Five parts, in this order: A the world as a distribution, B Shannon, C Breiman, D Vapnik, E Pearl.
+- The students are not very technical and want more to play with. So: sliders (Colab `#@param` forms that re-run the cell; this replaces Lab 2's "no sliders" rule for this lab), one game per part, plain language, and it should be fun.
+- Part A starts with a world you can see and shows that distributions are everywhere (letters, words, pixels) before anything is hidden.
+- Language and images are used wherever they serve best. Breiman uses images to show a network finding its own representations.
+- English text: *Alice's Adventures in Wonderland* (public domain, Project Gutenberg), bundled in the package. The German text is still open.
+- Digits: the 8 by 8 set that ships with scikit-learn. scikit-learn is now a dependency.
+
 ## Assumptions
 
 - Colab runs Python 3.12 with numpy and matplotlib preinstalled; python-chess is pip-installed by the first cell.
