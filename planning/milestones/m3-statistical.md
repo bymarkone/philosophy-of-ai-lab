@@ -25,6 +25,7 @@ Why: the one idea the four papers share. The world produces examples, some often
 - [x] T3.1.5 Make new people from the model; the one-hump model invents commuters who do not exist.
 - [x] T3.1.6 Change the world (cyclists), the next-word distribution as the bridge to Part B, Breiman's black box and the question for the room.
 - [x] T3.1.7 Tests: worlds, hump fitting, text counts, digits.
+- [x] T3.1.8 People as people: every person is a small figure. The crowd stands in columns by commute time; under it a city map in minutes (Old Town, the river, Hillside, the railway), in fog when the city is hidden. Invented people land in the river.
 
 ## E3.2 — Part B: What comes next? (Shannon)
 Why: a text is a distribution too, and predicting the next letter is what a language model does.

@@ -64,3 +64,12 @@ def test_mystery_worlds_are_numbered_from_one():
         assert line and len(world.ask(10, seed=0)) == 10
     with pytest.raises(ValueError):
         mystery(0)
+
+
+def test_people_with_the_same_commute_stand_on_each_other():
+    from seminarlab.lab3.cityplots import likely_group, stack
+
+    column, order = stack(np.array([1.0, 11.0, 1.5, 1.9, 99.0]), edges=np.array([0.0, 10.0, 20.0]))
+    assert list(column) == [0, 1, 0, 0, 1]                # the last one is off the map and joins the last column
+    assert list(order) == [0, 0, 1, 2, 1]
+    assert list(likely_group(COMMUTE, np.array([10.0, 55.0, 20.0]))) == [0, 1, 0]

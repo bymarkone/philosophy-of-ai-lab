@@ -1,5 +1,5 @@
-"""Drawings for Part A: a world as a shaded shape, the people we asked as
-dots, a model as a line on top, and a small gallery of real distributions."""
+"""A small gallery of distributions taken from real data: one English book
+and a set of handwritten digits. The city itself is drawn in cityplots."""
 
 from __future__ import annotations
 
@@ -10,10 +10,8 @@ import numpy as np
 
 from seminarlab.lab2.perceptronplots import CLASS, GREY, INK
 from seminarlab.lab3 import digits, texts
-from seminarlab.lab3.worlds import World
 
-SHAPE, MODEL = CLASS          # the world is blue, a model's guess is red
-BARS_FROM = 50                # with fewer dots than this, bars would only mislead
+SHAPE = CLASS[0]
 
 
 def _tidy(ax: plt.Axes, title: str | None) -> None:
@@ -24,52 +22,6 @@ def _tidy(ax: plt.Axes, title: str | None) -> None:
     ax.set_yticks([])
     if title:
         ax.set_title(title, fontsize=10, color=INK, loc="left")
-
-
-def draw_world(world: World | None = None, sample: np.ndarray | None = None, model: World | None = None,
-               title: str | None = None, span: tuple[float, float] | None = None,
-               sample_label: str = "the people we asked", ax: plt.Axes | None = None) -> plt.Axes:
-    """Any of three things on one axis: the world as a shaded shape, the
-    people we asked as dots (and bars, once there are enough), a model as a line."""
-    only_dots = world is None and model is None and (sample is None or len(sample) < BARS_FROM)
-    if ax is None:
-        _, ax = plt.subplots(figsize=(7, 1.5 if only_dots else 3))
-    if span is None:
-        spans = [w.span() for w in (world, model) if w is not None]
-        if sample is not None and len(sample):
-            spans.append((float(np.min(sample)) - 2, float(np.max(sample)) + 2))
-        span = (min(s[0] for s in spans), max(s[1] for s in spans))
-    xs = np.linspace(span[0], span[1], 600)
-    top = 0.0
-    if world is not None:
-        ys = world.height(xs)
-        ax.fill_between(xs, ys, color=SHAPE, alpha=0.22, lw=0, label="the world")
-        ax.plot(xs, ys, color=SHAPE, lw=1.2)
-        top = max(top, float(ys.max()))
-    if sample is not None and len(sample) >= BARS_FROM:
-        heights, _, _ = ax.hist(sample, bins=np.linspace(span[0], span[1], 41), density=True,
-                                color="0.55", alpha=0.35, lw=0)
-        top = max(top, float(heights.max()))
-    if model is not None:
-        ys = model.height(xs)
-        ax.plot(xs, ys, color=MODEL, lw=2, label="the model's guess")
-        top = max(top, min(float(ys.max()), 3 * top if top else float(ys.max())))
-    top = top or 1.0
-    if sample is not None and len(sample):
-        jitter = np.random.default_rng(0).uniform(-0.13, -0.03, len(sample)) * top
-        ax.scatter(sample, jitter, s=14 if len(sample) <= 200 else 5, color=INK,
-                   alpha=0.75 if len(sample) <= 200 else 0.3, lw=0, label=sample_label)
-    ax.axhline(0, color="0.8", lw=0.8)
-    ax.set_xlim(*span)
-    ax.set_ylim(-0.16 * top, (0.3 if only_dots else 1.12) * top)
-    unit = (world or model).unit if (world or model) is not None else ""
-    if unit:
-        ax.set_xlabel(unit, color=GREY, fontsize=9)
-    if not only_dots:
-        ax.set_ylabel("how common", color=GREY, fontsize=9)
-        ax.legend(loc="upper right", fontsize=8, frameon=False)
-    _tidy(ax, title)
-    return ax
 
 
 def _bars(ax: plt.Axes, names: list, counts: list, title: str, rotate: bool = False) -> None:

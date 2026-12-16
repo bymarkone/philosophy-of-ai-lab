@@ -73,9 +73,10 @@ class World:
 
 
 COMMUTE = World((
-    Hump("walk", share=0.4, centre=12, spread=3),
-    Hump("train", share=0.6, centre=50, spread=6),
+    Hump("Old Town, on foot", share=0.4, centre=12, spread=3),
+    Hump("Hillside, by train", share=0.6, centre=50, spread=6),
 ))
+SCENERY = {"river": (25.0, 35.0), "railway": 50.0}      # what else is on the map of that city
 
 # The worlds of the guessing game. Do not read these before you play.
 _MYSTERIES: tuple[tuple[str, World], ...] = (
