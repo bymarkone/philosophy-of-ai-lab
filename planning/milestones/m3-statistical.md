@@ -41,9 +41,15 @@ Why: a text is a distribution too, and predicting the next letter is what a lang
 
 ## E3.3 — Part C: Who decides what matters? (Breiman)
 Why: the two cultures, shown as hand-made measurements of a digit against a network that finds its own.
-- Game: beat the network with two or three hand-made measurements. Then draw what the hidden units found.
-- Rashomon: train again, different hidden pictures, same score.
-- Say in the notebook that "learning representations" is our reading, not Breiman's wording.
+Status: IN REVIEW (built and checked locally; waiting for the instructor's read and a run on Colab).
+- [x] T3.3.1 Hand-made measurements of a digit, with a way to add one's own (`measures.py`)
+- [x] T3.3.2 The two learners, scored on pictures kept aside: weighed measurements, and Lab 2's network on raw pixels (`cultures.py`)
+- [x] T3.3.3 Pictures: digits lined up along a measurement, maps of two measurements, hidden units with their favourite pictures, both sides against the number of numbers (`digitplots.py`)
+- [x] T3.3.4 Game: pick three measurements against a network with three hidden units; the ten best sets of three
+- [x] T3.3.5 Rashomon: another start gives other hidden units and the same score
+- [x] T3.3.6 Notebook says that "finding its own measurements" is our reading, and that one weight per pixel does as well without a hidden layer
+- [x] T3.3.7 Breiman quotes checked against the PDF (abstract, sections 8, 9.4, 11)
+- [x] T3.3.8 Tests: measurements, the split, the rule, both learners
 
 ## E3.4 — Part D: Can we trust what it learned? (Vapnik)
 Why: a perfect score on the examples says nothing by itself.

@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from tools.lab3 import part_a, part_b
+from tools.lab3 import part_a, part_b, part_c
 from tools.nb import write
 
 OUT = Path(__file__).resolve().parents[1] / "labs" / "lab3"
@@ -10,6 +10,7 @@ OUT = Path(__file__).resolve().parents[1] / "labs" / "lab3"
 NOTEBOOKS = {
     "01-what-is-out-there.ipynb": part_a.cells,
     "02-what-comes-next.ipynb": part_b.cells,
+    "03-who-decides-what-matters.ipynb": part_c.cells,
 }
 
 if __name__ == "__main__":
