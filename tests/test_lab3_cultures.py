@@ -120,3 +120,43 @@ def test_full_chain_only_hands_back_pictures_it_was_given():
 
     assert all(pixelchain.make_up(3, 63, seed)[1] for seed in range(5))
     assert not any(pixelchain.make_up(3, 0, seed)[1] for seed in range(5))
+
+
+def test_small_pictures_fill_a_table_we_can_see_whole():
+    from seminarlab.lab3 import pixelchain
+
+    every = pixelchain.every_small_picture()
+    assert every.shape == (512, 3, 3)
+    assert len({picture.tobytes() for picture in every}) == 512         # each possible picture once
+    assert not every[0].any() and every[511].all()
+    assert every[1].tolist() == [[False] * 3, [False] * 3, [False, False, True]]   # read like a page: X9 is last
+
+    table = pixelchain.whole_table(3)
+    assert table.shape == (512,)
+    assert table.sum() == len(pixelchain.black_and_white(3))            # every picture lands on one line
+    assert 0 < np.count_nonzero(table) < 100                            # and most lines stay empty
+    assert pixelchain.numbers_needed(pixels=9) == 511
+
+
+def test_shrinking_keeps_the_middle_of_the_picture():
+    from seminarlab.lab3 import pixelchain
+
+    picture = np.zeros((1, 8, 8))
+    picture[0, 1:3, 1:3] = 1.0                  # ink in the top left block of the middle
+    picture[0, 0, :] = 1.0                      # ink on the edge is cut away
+    assert pixelchain.shrink(picture)[0].tolist() == [[True, False, False], [False] * 3, [False] * 3]
+
+
+def test_one_line_of_the_chain_is_counted_from_the_pictures_that_agree():
+    from seminarlab.lab3 import pixelchain
+
+    line = pixelchain.line_for(3, pixel=1, which=1)
+    assert (line.black, line.seen) == pixelchain.count(pixelchain.black_and_white(3), 1, ())
+    late = pixelchain.line_for(3, pixel=64, which=1)
+    assert late.seen >= 1                       # the picture we look at always agrees with itself
+    assert late.black <= late.seen
+    assert late.picture.shape == (8, 8)
+    with pytest.raises(ValueError):
+        pixelchain.line_for(3, pixel=65, which=1)
+    with pytest.raises(ValueError):
+        pixelchain.line_for(3, pixel=1, which=0)

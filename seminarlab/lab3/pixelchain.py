@@ -5,6 +5,7 @@ top to bottom, and each one is either black or white."""
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
@@ -89,3 +90,62 @@ def make_up(digit: int, look_back: int, seed: int = 0) -> tuple[np.ndarray, bool
             black, seen = count(pictures, pixel, tuple(drawn[pixel - 1 - back:pixel - 1]))
         drawn[pixel - 1] = rng.random() < black / seen
     return drawn.reshape(8, 8), bool(np.any(np.all(pictures == drawn, axis=1)))
+
+
+# --- one line of the table, for one picture -------------------------------------------------
+
+@dataclass(frozen=True)
+class Line:
+    """One line of the table, read off one picture: the pixel asked about, the
+    picture it sits in, and the count among the pictures that agree with every
+    pixel before it."""
+    pixel: int
+    picture: np.ndarray          # 8 by 8, True where it is black
+    black: int                   # in how many of the agreeing pictures the pixel is black
+    seen: int                    # how many pictures agree
+
+
+def line_for(digit: int, pixel: int, which: int = 1) -> Line:
+    """The line of the table that picture number `which` of the digit needs for
+    this pixel. Pixels and pictures both count from 1."""
+    pictures = black_and_white(digit)
+    if not 1 <= which <= len(pictures):
+        raise ValueError(f"There are {len(pictures)} pictures of a {digit}; picture {which} is not one of them.")
+    if not 1 <= pixel <= PIXELS:
+        raise ValueError(f"A picture has pixels 1 to {PIXELS}; pixel {pixel} is not one of them.")
+    picture = pictures[which - 1]
+    black, seen = count(pictures, pixel, tuple(picture[:pixel - 1]))
+    return Line(pixel, picture.reshape(8, 8), black, seen)
+
+
+# --- a picture small enough for the whole table: 3 by 3, black or white ---------------------
+
+SMALL = 3                    # the small picture is 3 by 3
+SMALL_BLACK_FROM = 0.3       # a block of four pixels is greyer than one pixel, so less ink counts as black
+
+
+def shrink(pictures: np.ndarray) -> np.ndarray:
+    """Pictures of 8 by 8 made 3 by 3, black or white. The outer ring of pixels
+    is cut away and every 2 by 2 block of the middle becomes one pixel, black
+    if the block holds enough ink."""
+    middle = np.asarray(pictures, float)[:, 1:7, 1:7]
+    blocks = middle.reshape(-1, SMALL, 2, SMALL, 2).mean(axis=(2, 4))
+    return blocks >= SMALL_BLACK_FROM
+
+
+def every_small_picture() -> np.ndarray:
+    """All 512 pictures that nine black-or-white pixels can make, in the order
+    of the table: read like a page, white before black, the last pixel changing fastest."""
+    cells = SMALL * SMALL
+    codes = np.arange(2 ** cells)[:, None] >> np.arange(cells - 1, -1, -1) & 1
+    return codes.astype(bool).reshape(-1, SMALL, SMALL)
+
+
+@lru_cache(maxsize=None)
+def whole_table(digit: int) -> np.ndarray:
+    """The full table for the small pictures of one digit: for each of the 512
+    possible pictures, how many of ours look exactly like it."""
+    cells = SMALL * SMALL
+    small = shrink(digits.of(digit)).reshape(-1, cells)
+    codes = small @ (1 << np.arange(cells - 1, -1, -1))
+    return np.bincount(codes, minlength=2 ** cells)

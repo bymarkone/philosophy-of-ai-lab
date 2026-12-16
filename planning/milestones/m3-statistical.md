@@ -51,6 +51,8 @@ Status: IN REVIEW (built and checked locally; waiting for the instructor's read 
 - [x] T3.3.7 Breiman quotes checked against the PDF (abstract, sections 8, 9.4, 11)
 - [x] T3.3.8 Tests: measurements, the split, the rule, both learners
 - [x] T3.3.9 Section 2: the digit as a chain of conditional chances, pixel by pixel; the full table needs 2^64 - 1 numbers; made-up digits that turn into copies (`pixelchain.py`)
+- [x] T3.3.10 One line of the chain drawn on a picture: the pixel asked about, the pixels it is given, and how many pictures still agree (`chainplots.py`)
+- [x] T3.3.11 The whole table for a picture shrunk to 3 by 3: all 512 possible pictures with the count of ours under each (`chainplots.py`)
 
 ## E3.4 — Part D: Can we trust what it learned? (Vapnik)
 Why: a perfect score on the examples says nothing by itself.

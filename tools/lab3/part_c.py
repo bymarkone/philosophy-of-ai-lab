@@ -23,6 +23,7 @@ Handwritten digits. 1,797 small pictures, written by 43 people. The task is the 
 """),
 code("""
 from seminarlab.lab3 import cultures, measures
+from seminarlab.lab3.chainplots import draw_chain_line, draw_whole_table
 from seminarlab.lab3.digitplots import draw_examples, draw_made_up, draw_line_up, draw_map, draw_both_maps, draw_hidden, draw_race
 
 draw_examples();
@@ -41,7 +42,31 @@ To keep it small, make every pixel either **black** or **white**. Read the pictu
 
 > P(X1) × P(X2 | X1) × P(X3 | X1, X2) × … × P(X64 | X1, …, X63)
 
-Read `P(X2=black | X1=white)` as: among the pictures where pixel 1 is white, in what share is pixel 2 black? The chain assumes nothing. It is true of any distribution at all. To learn the 3 we only have to fill in the numbers, and each number is a count. Here are the first lines of the table.
+Read `P(X2=black | X1=white)` as: among the pictures where pixel 1 is white, in what share is pixel 2 black? The chain assumes nothing. It is true of any distribution at all. To learn the 3 we only have to fill in the numbers, and each number is a count.
+
+Here is one line of that table, drawn on a picture. The pixel with the red frame is the one being asked about. The pixels before it are what the line is given, exactly as they are in this picture. The grey pixels come later, and the line does not look at them.
+"""),
+form("""
+#@title One line of the table, on a picture { run: "auto" }
+digit = 3  #@param {type:"slider", min:0, max:9, step:1}
+pixel = 6  #@param {type:"slider", min:1, max:64, step:1}
+picture = 1  #@param {type:"slider", min:1, max:170, step:1}
+
+draw_chain_line(digit, pixel, picture);
+"""),
+md("""
+Move **pixel** up one step at a time, on picture 1 of the 3s.
+
+- **Pixel 1.** Nothing is given, so all 183 pictures count.
+- **Pixel 6.** Five pixels are given. 68 pictures still agree with them.
+- **Pixel 10.** 29 pictures agree.
+- **Pixel 11.** One picture agrees, and it is the picture you are looking at.
+
+From pixel 11 to pixel 64 it stays that way. The line asks what other 3s do in this situation, and no other 3 was ever in it.
+
+Try another **picture**. Some keep company for longer, but half of the 3s are alone by pixel 29 and all but two by pixel 56. The two are pictures 17 and 127. In black and white they are the same picture, so each has the other to the last pixel.
+
+That was one line. Here are the first lines of the table written out, all of them, for the first three pixels.
 """),
 form("""
 #@title The table, line by line { run: "auto" }
@@ -70,6 +95,25 @@ print(f"With 17 shades of grey:   a number with {len(str(grey))} digits")
 """),
 md("""
 Eighteen billion billion numbers, to be filled in from 183 pictures. And that is for pictures the size of a thumbnail, in black and white. Shannon stopped at two letters back because "the labor involved becomes enormous". Here it is not labour that runs out. There will never be that many pictures.
+
+### A table small enough to see
+
+Nobody can look at a table that size. So make the picture smaller until the table fits on the screen. Cut away the outer ring of pixels and turn every block of four into one pixel, black or white. The picture is now 3 by 3. Nine pixels can make 512 different pictures, and the full table is just that: one line for each of them.
+
+Below are all 512. Where one of our pictures lands, the small picture is in full ink, and the number under it says how many landed there.
+"""),
+form("""
+#@title The whole table, for a picture of 3 by 3 { run: "auto" }
+digit = 3  #@param {type:"slider", min:0, max:9, step:1}
+
+draw_whole_table(digit);
+"""),
+md("""
+This is everything there is to know about a 3 of nine pixels, and it is a sheet of counts. 183 pictures land on 41 of the 512. The most common one turns up 22 times. The other 471 lines are empty, and the table cannot say whether those pictures are impossible 3s or 3s that nobody happened to write. Try the 0, which lands on 23, and the 8, which lands on 53.
+
+Two things to take from it. A picture of nine pixels is too small to read: you would not know these were 3s. And even this table is mostly empty.
+
+Now go back up. One more pixel, and the sheet is twice as large. The real pictures have 64 pixels, not 9. That is this sheet doubled 55 times: 36 million billion sheets like this one, for a picture that is still only black and white.
 
 You can still run the table as far as it goes. The machine below draws a new 3, pixel by pixel. **look_back** is how many of the pixels before it each pixel may depend on. At 0 every pixel is drawn by itself, which needs only 64 numbers. At 63 it is the full chain.
 """),
